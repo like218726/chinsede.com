@@ -1,0 +1,210 @@
+{include file="Public/base" /}
+<style type="text/css">
+	.cover {
+		width: 50px;
+		height: 50px;
+		aspect-ratio: 1/1; /* 保持正方形 */
+		object-fit: cover; /* 图片填充容器 */
+		cursor: pointer;
+	}
+</style>
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <div class="layui-field-box">
+			<table class="layui-table" lay-even>
+				<thead>
+				<tr>
+					<th>产品型号</th>
+					<th>一级分类</th>
+					<th>二级分类</th>
+					<th>产品名称</th>
+					<th>状态</th>
+					<th>爆款</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr>
+					<td>{$detail.code}</td>
+					<td>{$detail.parent_name}</td>
+					<td>{$detail.category_name}</td>
+					<td>{$detail.product_name}</td>
+					<td>{$detail.status}</td>
+					<td>{$detail.is_hit}</td>
+				</tr>
+				</tbody>
+			</table>
+        	<span class="layui-btn layui-btn-sm api-add" data-product-id="{$product_id}" data-title="新增"><i class="layui-icon">&#xe608;</i> 新增</span>
+            <table class="layui-table" lay-even>
+                <thead>
+					<tr>
+						<th style="text-align:center;">
+							<input type="checkbox" onclick="$('input[name*=\'id\']').prop('checked', this.checked);">
+						</th>
+						<th>序号</th>
+						<th>编码</th>
+						<th>封面</th>
+						<th>视频</th>
+						<th>定制化LOGO</th>
+						<th>包含运费</th>
+						<th>净重</th>
+                        <th>毛重</th>
+						<th>产品尺寸</th>
+                        <th>包装尺寸</th>
+						<th>状态</th>
+                        <th>备注</th>
+						<th>创建时间</th>
+						<th>操作</th>
+					</tr>
+                </thead>
+                <tbody>
+					{volist name="list" id="vo"}
+						<tr>
+							<td class="text-center"><input type="checkbox" name="id[]" value="{$vo['specs_id']}"> </td>
+							<td>{$vo['specs_id']}</td>
+							<td>{$vo['code']}</td>
+							<td><img src="{$vo['image_url']}" alt="{$vo['code']}" title="{$vo['code']}" onclick=getBigIcon("{$vo['code']}","{$vo['image_url']}") class="cover"></td>
+							<td>
+								<img src="{$vo['image_url']}" alt="{$vo['code']}" title="{$vo['code']}" onclick=getBigIcon("{$vo['code']}","{$vo['image_url']}") class="cover">
+								<span onclick=getBigVideo("{$vo['code']}","{$vo['image_url']}","{$vo['video_url']}")>查看</span>
+							</td>
+							<td>{$vo['is_custom_logo']}</td>
+							<td>{$vo['is_arriagefree']}</td>
+							<td>{$vo['net_weight']}</td>
+                            <td>{$vo['gross_weight']}</td>
+							<td>{$vo['product_size']}</td>
+                            <td>{$vo['package_size']}</td>
+							<td>{$vo['status']}</td>
+                            <td>{$vo['memo']}</td>
+							<td>{$vo['create_time']}</td>
+							<td>
+								<span class="layui-btn layui-btn-xs edit" data-title="编辑" data-id="{$vo['specs_id']}" data-url="{:url('specsEdit')}">编辑</span>
+								<span class="layui-btn layui-btn-xs confirm" data-title="状态" data-info="你确定要变更该规格的状态吗？" data-id="{$vo['specs_id']}" data-url="{:url('specsStatus')}">状态</span>
+								<span class="layui-btn layui-btn-xs cost" data-title="费用" data-id="{$vo['specs_id']}" data-url="{:url('specsCost')}">费用</span>
+								<span class="layui-btn layui-btn-xs specs_detail" data-title="细节图" data-id="{$vo['specs_id']}" data-url="{:url('specsDetailImage')}">细节图</span>
+							</td>
+						</tr>
+					{/volist}
+                </tbody>
+            </table>
+        </div>
+    </fieldset>
+</block>
+<block name="myscript">
+	<script>
+		/**
+		 * @action 查看原图
+		 * @param string name 名称
+		 * @param string src 地址
+		 */
+		function getBigIcon(name, src) {
+			var form = layui.form;
+			var layer = layui.layer;
+			layer.photos({
+				photos: {
+					"title": name,
+					"start": 0,
+					"data": [
+						{
+							"alt": name,
+							"pid": 1,
+							"src": src,
+						}
+					],
+					anim: 5,
+				}
+			});
+		}
+
+		/**
+		 * @action 查看原视频
+		 * @param string name 名称
+		 * @param string cover 封面
+		 * @param string video_url 视频地址
+		 */
+		function getBigVideo(title, cover, video_url) {
+			var form = layui.form;
+			var layer = layui.layer;
+			layer.open({
+				type: 1,
+				title: title,
+				shadeClose: true,
+				shade: 0.8,
+				area: ['80%', '80%'],
+				content: '<video controls style="width:100%;height:100%;" poster="'+cover+'">' +
+						'<source src="'+video_url+'" type="video/mp4">' +
+						'您的浏览器不支持HTML5视频标签。</video>'
+			});
+		}
+
+		layui.use(['layer', 'form'], function() {
+			$(document).on('click', '.api-add', function () {	
+				var ownObj = $(this);
+                layer.open({
+                    type: 2,
+					title: ownObj.attr('data-title'),
+                    area: ['80%', '80%'],
+                    maxmin: true,
+                    content: '{:url("SpecsAdd")}?product_id='+ownObj.attr('data-product-id')
+                });
+            });
+			
+            $(document).on('click', '.edit', function () {
+                var ownObj = $(this);
+                layer.open({
+                    type: 2,
+					title: ownObj.attr('data-title'),
+                    area: ['80%', '80%'],
+                    maxmin: true,
+                    content: ownObj.attr('data-url')+'?specs_id='+ownObj.attr('data-id')
+                });
+            });	
+			
+            $(document).on('click', '.confirm', function () {
+                var ownObj = $(this);
+                layer.confirm(ownObj.attr('data-info'), {
+					title: ownObj.attr('data-title'),
+                    btn: ['确定','取消'] //按钮
+                }, function(){
+                    $.ajax({
+                        type: "POST",
+                        url: ownObj.attr('data-url'),
+                        data: {specs_id:ownObj.attr('data-id')},
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                location.reload();
+                            }else{
+                                layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#393D49'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                });
+            });
+
+			$(document).on('click', '.cost', function () {
+				var ownObj = $(this);
+				layer.open({
+					type: 2,
+					title: ownObj.attr('data-title'),
+					area: ['80%', '80%'],
+					maxmin: true,
+					content: ownObj.attr('data-url')+'?specs_id='+ownObj.attr('data-id')
+				});
+			});
+
+			$(document).on('click', '.specs_detail', function () {
+				var ownObj = $(this);
+				layer.open({
+					type: 2,
+					title: ownObj.attr('data-title'),
+					area: ['80%', '80%'],
+					maxmin: true,
+					content: ownObj.attr('data-url')+'?specs_id='+ownObj.attr('data-id')
+				});
+			});
+		})
+	</script>
+</block>

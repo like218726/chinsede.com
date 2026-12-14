@@ -1,0 +1,137 @@
+{include file="Public/base" /}
+<style type="text/css">
+    .cover {
+        width: 193px;
+        height: 193px;
+        aspect-ratio: 1/1; /* 保持正方形 */
+        object-fit: cover; /* 图片填充容器 */
+        cursor: pointer;
+    }
+    #sub_category_container {
+        z-index: 9999;
+    }
+</style>
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <div class="layui-field-box">
+            <form class="layui-form" action="">
+                {if condition="isset($detail['product_id'])"}
+                    <input type="hidden" name="product_id" value="{$detail['product_id']}">
+                {/if}
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 产品编码</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="code" maxlength="20" required value="{$detail['code']?$detail['code']:$code}" lay-verify="required" placeholder="请输入产品编码" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 所属分类</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <select id="category_id" name="category_id">
+                            <option value="">请选择</option>
+                            {volist name="product_category" id="vo"}
+                            <option value="{$key}" {if condition="isset($detail) && $detail['category_id'] == $key"}selected{/if}>{$vo}</option>
+                            {/volist}
+                        </select>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 产品名称</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="product_name" maxlength="150" required value="{$detail['product_name']?$detail['product_name']:''}" lay-verify="required" placeholder="请输入产品名称" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 定制服务</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="customized_service" maxlength="200" required value="{$detail['customized_service']?$detail['customized_service']:''}" lay-verify="required" placeholder="请输入定制服务" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item layui-form-text element-display">
+                    <label class="layui-form-label"><span style="color:red">*</span>产品详情</label>
+                    <div class="layui-input-block">
+                        <script id="container" name="product_detail" type="text/plain">
+                            {$detail['product_detail'] ? $detail['product_detail'] : ''}
+                        </script>
+                    </div>
+                </div>
+                <div class="layui-form-item layui-form-text" style="display: none">
+                    <label class="layui-form-label">排序</label>
+                    <div class="layui-input-block">
+                        <input type="number" min="0" step="1" lay-affix="number" name="sort" maxlength="11" value="{$detail['sort']?$detail['sort']:''}" placeholder="请输入正整数，越大排名越靠后" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="admin-form">立即提交</button>
+                        <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </fieldset>
+</block>
+<block name="myScript">
+    {if condition="isset($detail['product_id'])"}
+        <script>
+            var ue = UE.getEditor('container');
+            ue.ready(function() {
+                ue.setHeight(300);
+            });
+            layui.use('form', function(){
+                var form = layui.form;
+                form.on('submit(admin-form)', function(data){
+                    $.ajax({
+                        type: "POST",
+                        url: '{:url("edit")}',
+                        data: data.field,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#ff5722'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+        {else /}
+        <script>
+            var ue = UE.getEditor('container');
+            ue.ready(function() {
+                ue.setHeight(300);
+            });
+            layui.use('form', function(){
+                var form = layui.form;
+
+                form.on('submit(admin-form)', function(data){
+                    $.ajax({
+                        type: "POST",
+                        url: '{:url("add")}',
+                        data: data.field,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#ff5722'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+    {/if}
+</block>

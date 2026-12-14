@@ -1,0 +1,148 @@
+{include file="Public/base" /}
+<style type="text/css">
+	.cover {
+		width: 50px;
+		height: 50px;
+		aspect-ratio: 1/1; /* 保持正方形 */
+		object-fit: cover; /* 图片填充容器 */
+		cursor: pointer;
+	}
+	.element-display {
+		display: none;
+	}
+</style>
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <div class="layui-field-box">
+			<table class="layui-table" lay-even>
+				<thead>
+				<tr>
+					<th>产品型号</th>
+					<th>一级分类</th>
+					<th>二级分类</th>
+					<th>产品名称</th>
+					<th>状态</th>
+					<th>爆款</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr>
+					<td>{$detail.code}</td>
+					<td>{$detail.parent_name}</td>
+					<td>{$detail.category_name}</td>
+					<td>{$detail.product_name}</td>
+					<td>{$detail.status}</td>
+					<td>{$detail.is_hit}</td>
+				</tr>
+				</tbody>
+			</table>
+        	<span class="layui-btn layui-btn-sm api-add" data-specs-id="{$specs_id}" data-title="新增"><i class="layui-icon">&#xe608;</i> 新增</span>
+            <table class="layui-table" lay-even>
+                <thead>
+					<tr>
+						<th style="text-align:center;">
+							<input type="checkbox" onclick="$('input[name*=\'id\']').prop('checked', this.checked);">
+						</th>
+						<th>序号</th>
+						<th>编码</th>
+						<th>国家</th>
+						<th>币种</th>
+						<th>进货价（￥）</th>
+						<th {$is_arriagefree_visibity}>空运（￥）</th>
+						<th {$is_arriagefree_visibity}>海运（￥）</th>
+						<th {$is_arriagefree_visibity}>快递（￥）</th>
+						<th>最低销售价</th>
+						<th>销售价</th>
+						<th>销售折扣价</th>
+						<th {$is_arriagefree_visibity}>空运</th>
+						<th {$is_arriagefree_visibity}>海运</th>
+						<th {$is_arriagefree_visibity}>快递</th>
+						<th>状态</th>
+						<th>创建时间</th>
+						<th>操作</th>
+					</tr>
+                </thead>
+                <tbody>
+					{volist name="list" id="vo"}
+						<tr>
+							<td class="text-center"><input type="checkbox" name="id[]" value="{$vo['cost_id']}"> </td>
+							<td>{$vo['cost_id']}</td>
+							<td>{$vo['code']}</td>
+							<td>{$vo['country']}</td>
+							<td>{$vo['currency']}</td>
+							<td>{$vo['purchase_price_renminbi']}</td>
+							<td {$is_arriagefree_visibity}>{$vo['air_freight_renminbi']}</td>
+							<td {$is_arriagefree_visibity}>{$vo['ocean_freight_renminbi']}</td>
+							<td {$is_arriagefree_visibity}>{$vo['express_renminbi']}</td>
+							<td>{$vo['minimum_selling_usd']}</td>
+							<td>{$vo['selling_usd']}</td>
+							<td>{$vo['sales_discount_price_usd']}</td>
+							<td {$is_arriagefree_visibity}>{$vo['air_freight_usd']}</td>
+							<td {$is_arriagefree_visibity}>{$vo['ocean_freight_usd']}</td>
+							<td {$is_arriagefree_visibity}>{$vo['express_usd']}</td>
+							<td>{$vo['status']}</td>
+							<td>{$vo['create_time']}</td>
+							<td>
+								<span class="layui-btn layui-btn-xs edit" data-title="编辑" data-id="{$vo['cost_id']}" data-url="{:url('specsCostEdit')}">编辑</span>
+								<span class="layui-btn layui-btn-xs confirm" data-title="状态" data-info="你确定要变更该规格价格的状态吗？" data-id="{$vo['cost_id']}" data-url="{:url('specsCostStatus')}">状态</span>
+							</td>
+						</tr>
+					{/volist}
+                </tbody>
+            </table>
+        </div>
+    </fieldset>
+</block>
+<block name="myscript">
+	<script>
+		layui.use(['layer', 'form'], function() {
+			$(document).on('click', '.api-add', function () {	
+				var ownObj = $(this);
+                layer.open({
+                    type: 2,
+					title: ownObj.attr('data-title'),
+                    area: ['80%', '80%'],
+                    maxmin: true,
+                    content: '{:url("SpecsCostAdd")}?specs_id='+ownObj.attr('data-specs-id')
+                });
+            });
+			
+            $(document).on('click', '.edit', function () {
+                var ownObj = $(this);
+                layer.open({
+                    type: 2,
+					title: ownObj.attr('data-title'),
+                    area: ['80%', '80%'],
+                    maxmin: true,
+                    content: ownObj.attr('data-url')+'?cost_id='+ownObj.attr('data-id')
+                });
+            });	
+			
+            $(document).on('click', '.confirm', function () {
+                var ownObj = $(this);
+                layer.confirm(ownObj.attr('data-info'), {
+					title: ownObj.attr('data-title'),
+                    btn: ['确定','取消'] //按钮
+                }, function(){
+                    $.ajax({
+                        type: "POST",
+                        url: ownObj.attr('data-url'),
+                        data: {cost_id:ownObj.attr('data-id')},
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                location.reload();
+                            }else{
+                                layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#393D49'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                });
+            });
+
+		})	
+	</script>
+</block>

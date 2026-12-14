@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>{:config('APP_NAME')}管理系统</title>
+    <meta name="author" content="Shenzhen Youjin Youshui Culture Co., Ltd.">
+    <script src="/static/admin/js/jquery.min.js"></script>
+    <link rel="stylesheet" href="/static/admin/css/global.css" media="all">
+    <link rel="stylesheet" href="/static/admin/plugins/layui/css/layui.css">
+    <style>
+        .layui-nav-child .layui-nav-item{padding-left: 25px;}
+        .layui-nav-child li:hover{background: #009688;}
+        .layui-nav-child a:hover{color:#fff;}
+        #top-admin .layui-nav-more{border-color: #fff transparent transparent}
+        #top-admin .layui-nav-mored{border-color: transparent transparent #fff}
+        /* 修复Layui导航样式 */
+        .layui-nav-tree .layui-nav-item {
+            position: relative;
+        }
+
+        .layui-nav-tree .layui-nav-child {
+            position: relative;
+            top: 0;
+            left: 0;
+            background-color: rgba(0,0,0,0.3);
+            box-shadow: none;
+        }
+
+        .layui-nav-itemed > a .layui-nav-more {
+            transform: rotate(180deg);
+            -webkit-transform: rotate(180deg);
+        }
+
+        /* 修复iframe容器样式 */
+        .layui-tab-content {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .layui-tab-content .layui-tab-item {
+            height: 100%;
+            position: relative;
+        }
+
+        #iframe-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        #contentFrame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* 修复导航激活状态 */
+        .layui-nav-tree .layui-this > a {
+            background-color: rgba(255,255,255,0.1) !important;
+            color: #fff !important;
+        }
+
+        .layui-nav-tree .layui-nav-child .layui-this a {
+            background-color: rgba(255,255,255,0.05) !important;
+            color: #fff !important;
+        }
+    </style>
+</head>
+
+<body>
+<!-- 布局容器 -->
+<div class="layui-layout layui-layout-admin">
+    <!-- 头部 -->
+    <div class="layui-header header-demo">
+        <div class="layui-main" id="admin-navbar-side" lay-filter="side">
+            <!-- logo -->
+            <a href="" style="color: #fff; font-size: 18px; line-height: 60px;"><strong>{:config('APP_LOGO')}</strong> | {:config('APP_NAME')}管理系统</a>
+            <!-- 水平导航 -->
+            <ul class="layui-nav" lay-filter="top-nav" style="position: absolute; top: 0; right: 0; background: none;">
+                <li class="layui-nav-item"><a href="{:config('INDEX_URL')}" style="color: #fff;" target="_blank">访问网站</a></li>
+                <li class="layui-nav-item"><a href="{:url('System/clear')}" style="color: #fff;" id="clear-cache">清除缓存</a></li>
+                <li class="layui-nav-item" id="top-admin">
+                    <a href="javascript:;" style="color: #fff;">
+                        <i class="layui-icon">&#xe612;</i>
+                        {$username}{if $nickname}[{$nickname}]{/if}
+                    </a>
+                    <dl class="layui-nav-child">
+                        <dd class="api-add">
+                            <a href="javascript:;">
+                                个人信息
+                            </a>
+                        </dd>
+                        <dd>
+                            <a href="/Login/logOut">
+                                退出登录
+                            </a>
+                        </dd>
+                    </dl>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 侧边栏 -->
+    <div class="layui-side layui-bg-black">
+        <div class="layui-side-scroll">
+            <ul class="layui-nav layui-nav-tree" lay-filter="left-nav" style="border-radius: 0;">
+            </ul>
+        </div>
+    </div>
+
+    <!-- 主体 -->
+    <div class="layui-body" style="padding-bottom: 44px;position: absolute;top: 30px;">
+        <!-- 顶部切换卡 -->
+        <div class="layui-tab layui-tab-brief" lay-filter="top-tab" lay-allowClose="true" style="margin: 0;">
+            <!--<ul class="layui-tab-title"></ul>-->
+            <div class="layui-tab-content">
+                <div class="layui-tab-item layui-show">
+                    <!-- 使用固定高度的iframe容器 -->
+                    <div id="iframe-container" style="height: 100%; width: 100%;">
+                        <iframe id="contentFrame" src="{:url('/index/welcome')}" style="width:100%;height:100%;border:0;"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="layui-footer" style="text-align: center; line-height: 44px;">
+        <strong>Copyright &copy; 2014-{:date('Y')} <a href="javascript:void(0)">{:config('COMPANY_NAME')}</a>.</strong> All rights reserved.
+    </div>
+</div>
+
+<script type="text/javascript" src="/static/admin/plugins/layui/layui.js"></script>
+<script type="text/javascript">
+    layui.config({
+        base: '/static/admin/js/'
+    });
+
+    layui.use(['cms', 'layer', 'element'], function() {
+        var cms = layui.cms('left-nav', 'top-tab', 'top-nav');
+        var layer = layui.layer;
+        var element = layui.element;
+
+        // 解析菜单数据
+        var menuData = JSON.parse('{:json_encode($list)}');
+
+        // 验证和修复菜单数据
+        menuData.forEach(function(item) {
+            // 确保所有必需字段都存在
+            if (!item.menu_id) item.menu_id = 0;
+            if (!item.fid) item.fid = 0;
+            if (!item.name) item.name = "未命名菜单";
+            if (!item.url) item.url = "";
+
+            // 特殊处理欢迎页
+            if (item.name.includes("欢迎页") || item.url.includes("welcome")) {
+                // console.log('保留欢迎页URL:', item.name, item.url);
+            }
+            // 对于其他fid=0的顶级菜单，URL应该为空
+            else if (item.fid == 0) {
+                // console.log('顶级菜单URL置空:', item.name, item.url);
+                item.url = "";
+            }
+            // 对于子级菜单（fid>0），确保URL有效
+            else if (item.fid > 0) {
+                if (!item.url || item.url === 'undefined' || item.url === 'http://admin.mychinsede.com/index/url') {
+                    // console.warn('子菜单项缺少有效URL:', item.name, item.url);
+                    item.url = "";
+                }
+            }
+        });
+
+        cms.addNav(menuData, 0, 'menu_id', 'fid', 'name', 'url');
+        cms.bind(60 + 41 + 20 + 44);
+
+        // 初始加载欢迎页面
+        setTimeout(function() {
+            // 直接加载欢迎页面到iframe
+            var iframe = $('.layui-tab-content iframe');
+            if (iframe.length) {
+                iframe.attr('src', "{:url('/index/welcome')}");
+                iframe.show();
+            }
+
+            // 激活欢迎页菜单项
+            var welcomeItems = $('.layui-nav-item a').filter(function() {
+                var url = $(this).data('url');
+                return url && url.includes('ProductSpecs');
+            });
+
+            if (welcomeItems.length) {
+                // 添加激活样式
+                welcomeItems.parent().addClass('layui-this');
+            }
+        }, 300);
+
+        // 默认点击第一个菜单项（欢迎页）
+        setTimeout(function() {
+            cms.clickLI(0);
+        }, 500);
+    });
+
+    layui.use(['layer'], function() {
+        $('.api-add').on('click', function () {
+            layer.open({
+                type: 2,
+                area: ['80%', '80%'],
+                title: '个人信息',
+                maxmin: true,
+                content: '{:url("Login/changeUser")}'
+            });
+        });
+        var updateTime = '{$userInfo["update_time"]}';
+        if( updateTime == 0 ){
+            layer.open({
+                title: '初次登陆请重置密码！',
+                type: 2,
+                area: ['80%', '80%'],
+                maxmin: true,
+                closeBtn:0,
+                content: '{:url("Login/changeUser")}'
+            });
+        }else{
+            var nickname = '{$userInfo["nickname"]}';
+            if( !nickname ){
+                layer.open({
+                    title: '初次登陆请补充真实姓名！',
+                    type: 2,
+                    area: ['80%', '80%'],
+                    maxmin: true,
+                    closeBtn:0,
+                    content: '{:url("Login/changeUser")}'
+                });
+            }
+        }
+    });
+</script>
+</body>
+</html>

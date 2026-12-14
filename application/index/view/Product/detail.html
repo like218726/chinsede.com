@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="keywords" content="Pure Beauty, Beauty products, cosmetics, skincare, EMS machine">
+    <meta name="author" content="Shenzhen Youjin Youshui Culture Co., Ltd.">
+    <meta name="description" content="Pure Beauty Provide high-quality beauty and skincare products to give you naturally beautiful skin">
+    <title>{$specs_name}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="/static/index/images/favicon.ico" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        :root {
+            --main-color: #ff8888;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f8f8f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* header */
+        header {
+            background: linear-gradient(135deg, var(--main-color) 0%, #2575fc 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            background: white;
+            color: var(--main-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Mobile menu */
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: #f5f5f5;
+            padding: 14px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .breadcrumb ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .breadcrumb li {
+            font-size: 14px;
+            color: #666;
+        }
+        .breadcrumb li:not(:last-child):after {
+            content: '›';
+            margin-left: 8px;
+            color: #aaa;
+            font-size: 16px;
+        }
+        .breadcrumb a {
+            color: #2575fc;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .breadcrumb a:hover {
+            color: var(--main-color);
+            text-decoration: underline;
+        }
+        .breadcrumb li:last-child {
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Product Detail Layout */
+        .product-detail {
+            margin-bottom: 60px;
+        }
+        .product-detail .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .product-gallery {
+            flex: 1;
+            min-width: 280px;
+        }
+        .product-info {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 主图区域 */
+        .main-media {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a2e;
+            position: relative;
+        }
+        .main-media video,
+        .main-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #f9f9f9;
+        }
+        .main-media video {
+            background: #000;
+        }
+        .main-media .media-item {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+        .main-media .media-item.active {
+            display: block;
+        }
+
+        /* 缩略图容器 */
+        .thumbnails-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .image-thumbnails {
+            display: flex;
+            gap: 10px;
+            transition: transform 0.3s ease;
+        }
+        .thumbnail {
+            flex: 0 0 calc(25% - 7.5px);
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background: #f0f0f0;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .thumbnail.active {
+            border-color: var(--main-color);
+            box-shadow: 0 2px 8px rgba(255,136,136,0.3);
+        }
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .thumbnail.video-thumb {
+            background: linear-gradient(145deg, #2c2c54, #1a1a2e);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+        }
+        .thumbnail.video-thumb i {
+            font-size: 28px;
+            color: var(--main-color);
+        }
+        .thumbnail.video-thumb span {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .thumbnails-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .thumbnails-prev { left: 5px; }
+        .thumbnails-next { right: 5px; }
+        .thumbnails-nav.hidden { display: none; }
+        .thumbnail-indicator {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* 右侧信息样式 */
+        .product-title { font-size: 28px; margin-bottom: 10px; color: #333; }
+        .product-category { color: #666; margin-bottom: 15px; font-size: 16px; }
+        .product-price { font-size: 28px; font-weight: bold; color: var(--main-color); margin-bottom: 8px; }
+        .shipping-note { color: #e67e22; font-size: 14px; margin-bottom: 20px; font-weight: 500; }
+        .product-features { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+        .feature-tag { background: #f0f8ff; color: #2575fc; padding: 5px 12px; border-radius: 20px; font-size: 14px; display: flex; align-items: center; gap: 5px; }
+
+        .quantity-selector { display: flex; align-items: center; margin: 20px 0 20px; }
+        .quantity-label { margin-right: 15px; font-weight: 500; }
+        .quantity-controls { display: flex; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; }
+        .quantity-btn { width: 40px; height: 40px; background: #f5f5f5; border: none; cursor: pointer; font-size: 18px; }
+        .quantity-input { width: 60px; height: 40px; border: none; text-align: center; font-size: 16px; }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            /*margin-top: auto;*/
+        }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            flex: 1;
+            min-width: 140px;
+        }
+        .btn:hover { background: #2575fc; transform: translateY(-2px); }
+        .btn-inquiry { background: #2196F3; text-decoration: none;}
+
+        /* Tabs 区域 */
+        .product-tabs { margin-bottom: 60px; }
+        .tabs-header { display: flex; border-bottom: 1px solid #ddd; margin-bottom: 30px; flex-wrap: wrap; gap: 5px; }
+        .tab { padding: 12px 24px; cursor: pointer; font-weight: 600; transition: all 0.3s; border-bottom: 3px solid transparent; font-size: 16px; }
+        .tab.active { color: var(--main-color); border-bottom-color: var(--main-color); }
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+
+        /* 视频网格 / 手册 / 白底图 */
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; margin-top: 20px; }
+        .video-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .video-card video { width: 100%; background: #000; max-height: 220px; }
+        .video-info { padding: 15px; }
+        .download-btn { display: inline-flex; align-items: center; gap: 8px; background: #f0f0f0; padding: 8px 16px; border-radius: 40px; text-decoration: none; color: #333; font-size: 14px; margin-top: 10px; transition: 0.2s; }
+        .download-btn:hover { background: var(--main-color); color: white; }
+
+        .manual-list { display: flex; flex-direction: column; gap: 20px; margin-top: 20px; }
+        .manual-item { background: white; border-radius: 12px; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .manual-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .manual-view {
+            background: #6c757d;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .manual-view:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        .manual-download { background: #2575fc; color: white; padding: 8px 20px; border-radius: 30px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; border: none; cursor: pointer; font-size: 14px; }
+        .manual-download:hover { background: var(--main-color); transform: translateY(-2px); }
+
+        .whitebg-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+        .whitebg-item { background: #fff; border-radius: 12px; padding: 15px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .whitebg-item img { width: 100%; height: 160px; object-fit: contain; }
+
+        .product-description ul { margin-left: 20px; margin-top: 10px; }
+        .specs-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; }
+        .specs-table tr { border-bottom: 1px solid #eee; }
+        .specs-table td { padding: 14px 12px; }
+        .specs-table td:first-child { font-weight: 600; width: 35%; background-color: #fafafa; }
+
+        .related-products { margin-bottom: 60px; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 36px; position: relative; display: inline-block; padding-bottom: 15px; }
+        .section-title h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 3px; background: linear-gradient(to right, var(--main-color), #2575fc); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; }
+        .product-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: 0.3s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-image { height: 200px; overflow: hidden; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; }
+        .product-card-info { padding: 18px; }
+        .product-card-price { font-weight: bold; color: var(--main-color); margin-top: 10px; }
+        .related-product-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        footer { background: #1a1a2e; color: #fff; padding: 40px 0 20px; margin-top: 40px; }
+        .footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; }
+        .footer-column { flex: 1; min-width: 180px; }
+        .footer-column h3 { margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+        .footer-column h3::after { content: ''; position: absolute; bottom: 0; left: 0; width: 50px; height: 2px; background: linear-gradient(to right, var(--main-color), #2575fc); }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 8px; }
+        .footer-links a { color: #ccc; text-decoration: none; }
+        .social-icons { display: flex; gap: 12px; margin-top: 15px; }
+        .social-icon { width: 36px; height: 36px; border-radius: 50%; background: #2c2c54; display: flex; align-items: center; justify-content: center; color: white; transition: 0.3s; }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid #2c2c54; margin-top: 20px; font-size: 14px; }
+        .element-display{display: none}
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ========== PDF模态框样式 ========== */
+        .pdf-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+        .pdf-modal.active {
+            display: flex;
+        }
+        .pdf-modal-content {
+            background: #fff;
+            width: 90%;
+            max-width: 1000px;
+            height: 90%;
+            max-height: 90vh;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .pdf-modal-header {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+        .pdf-modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .close-pdf-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #666;
+            transition: 0.2s;
+            line-height: 1;
+            padding: 0 5px;
+        }
+        .close-pdf-modal:hover {
+            color: var(--main-color);
+        }
+        .pdf-iframe-container {
+            flex: 1;
+            background: #eee;
+            position: relative;
+        }
+        .pdf-iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .pdf-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #666;
+            font-size: 16px;
+            background: rgba(255,255,255,0.8);
+            padding: 10px 20px;
+            border-radius: 30px;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; position: fixed; top: 20px; right: 20px; z-index: 1002; background: rgba(255,255,255,0.2); border-radius: 50%; width: 48px; height: 48px; align-items: center; justify-content: center; }
+            nav { position: fixed; top: 0; left: 0; width: 80%; height: 100%; background: rgba(255,119,136,0.96); transform: translateX(-100%); transition: 0.3s; z-index: 1001; padding-top: 80px; }
+            nav.active { transform: translateX(0); }
+            nav ul { flex-direction: column; padding-left: 20px; }
+            nav ul li { margin: 12px 0; }
+            .menu-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; }
+            .menu-overlay.active { display: block; }
+            .tabs-header { overflow-x: auto; white-space: nowrap; flex-wrap: nowrap; }
+            .tab { padding: 10px 18px; font-size: 14px; }
+            .video-grid { grid-template-columns: 1fr; }
+            .whitebg-gallery { grid-template-columns: repeat(2,1fr); }
+            .main-media { height: 320px; }
+            .manual-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .manual-buttons {
+                width: 100%;
+                justify-content: stretch;
+            }
+            .manual-view, .manual-download {
+                flex: 1;
+                justify-content: center;
+            }
+            .pdf-modal-content {
+                width: 95%;
+                height: 95%;
+            }
+            .pdf-modal-header h3 {
+                font-size: 16px;
+                max-width: 70%;
+            }
+        }
+        @media (max-width: 576px) {
+            .product-title { font-size: 24px; }
+            .btn { min-width: 100%; }
+            .action-buttons { flex-direction: column; gap: 12px; }
+            .thumbnail { height: 65px; }
+        }
+        /* ========== 富文本内容通用优化 ========== */
+        .product-description,
+        #params {
+            word-wrap: break-word;
+            overflow-x: hidden;
+        }
+
+        /* 图片、视频、iframe等媒体自适应 */
+        .product-description img,
+        .product-description video,
+        .product-description iframe,
+        .product-description embed,
+        .product-description object,
+        #params img,
+        #params video,
+        #params iframe,
+        #params embed,
+        #params object {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* 视频标签默认占满宽度 */
+        .product-description video,
+        #params video {
+            width: 100%;
+            height: auto;
+        }
+
+        /* iframe（如YouTube视频）保持16:9比例 */
+        .product-description iframe,
+        #params iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+        }
+
+        /* 表格容器 - 用于水平滚动 */
+        .table-responsive-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 1em 0;
+        }
+
+        .table-responsive-wrapper table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 100%;
+        }
+
+        .product-description table,
+        #params table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        /* 移动端优化字体和间距 */
+        @media (max-width: 768px) {
+            .product-description,
+            #params {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+            .product-description h1,
+            .product-description h2,
+            .product-description h3,
+            #params h1,
+            #params h2,
+            #params h3 {
+                font-size: 1.3em;
+            }
+            .product-description ul,
+            .product-description ol,
+            #params ul,
+            #params ol {
+                padding-left: 1.2em;
+            }
+        }
+        @media (max-width: 768px) {
+            html, body {
+                overflow-x: hidden;
+                width: 100%;
+            }
+            .container {
+                overflow-x: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+        <div class="logo"><div class="logo-icon element-display">CH</div>Chinsede</div>
+        <nav id="navMenu">
+            <ul>
+                <li><a href="{:url('index/index')}">Home</a></li>
+                <li><a href="{:url('index/index')}#about">About Us</a></li>
+                <li><a href="{:url('index/index')}#advantages">Our Advantages</a></li>
+                <li><a href="{:url('index/index')}#products" class="active">Our Products</a></li>
+                <li><a href="{:url('index/index')}#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+    </div>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- 面包屑 -->
+<section class="breadcrumb">
+    <div class="container">
+        <ul>
+            <li><a href="{:url('index/index')}">Home</a></li>
+            <li><a href="{:url('index/index')}#products">Products</a></li>
+            <li><a href="javascript:;">{$category_name}</a></li>
+        </ul>
+    </div>
+</section>
+
+<!-- Product Detail -->
+<section class="product-detail">
+    <div class="container">
+        <!-- 左侧图库区域 -->
+        <div class="product-gallery">
+            <div class="main-media" id="mainMediaContainer">
+                <video id="mainVideo" class="media-item active" controls playsinline poster="{$product_info.image_url}">
+                    <source src="{$product_info.video_url}" type="video/mp4">
+                    Your browser does not support video.
+                </video>
+                {volist name="product_images" id="vo"}
+                <img id="mainImage{$key+1}" class="media-item" {if $key eq 0}class="active"{/if} src="{$vo.image_url}" alt="{$vo.code}">
+                {/volist}
+            </div>
+            <div class="thumbnails-container">
+                <button class="thumbnails-nav thumbnails-prev hidden" id="thumbnailsPrev"><i class="fas fa-chevron-left"></i></button>
+                <button class="thumbnails-nav thumbnails-next hidden" id="thumbnailsNext"><i class="fas fa-chevron-right"></i></button>
+                <div class="image-thumbnails" id="imageThumbnails">
+                    <video class="thumbnail video-thumb active" controls playsinline poster="{$product_info.image_url}" data-target="mainVideo" data-index="0">
+                        <source src="{$product_info.video_url}" type="video/mp4">
+                        Your browser does not support video.
+                    </video>
+                    {volist name="product_images" id="vo"}
+                    <div class="thumbnail {if $key eq 0}active{/if}" data-target="mainImage{$key+1}" data-index="{$key+1}">
+                        <img src="{$vo.image_url}" alt="thumb1{$key+1}">
+                    </div>
+                    {/volist}
+                </div>
+            </div>
+            <div class="thumbnail-indicator" id="thumbnailIndicator">1/7</div>
+        </div>
+
+        <!-- 右侧产品信息 -->
+        <div class="product-info">
+            <h1 class="product-title">{$specs_name}</h1>
+            <div class="product-category">{$category_name}</div>
+            <div class="product-price">$<span id="currentPrice">{$product_info.sale_amount}</span></div>
+            <div class="shipping-note"><i class="fas fa-truck"></i> *Shipping fee not included</div>
+            <div class="product-features element-display">
+                <div class="feature-tag"><i class="fas fa-images"></i> Multi-view Gallery</div>
+                <div class="feature-tag"><i class="fas fa-shipping-fast"></i> Free Shipping</div>
+                <div class="feature-tag"><i class="fas fa-shield-alt"></i> 1 Year Warranty</div>
+            </div>
+            <div class="quantity-selector">
+                <div class="quantity-label">Quantity:</div>
+                <div class="quantity-controls">
+                    <button class="quantity-btn" id="decreaseQty">-</button>
+                    <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="99">
+                    <button class="quantity-btn" id="increaseQty">+</button>
+                </div>
+            </div>
+            <!-- 仅保留 Request Quote 按钮 -->
+            <div class="action-buttons">
+<!--                <button class="btn btn-inquiry" id="inquiryBtn"><i class="fas fa-envelope"></i> Request Quote</button>-->
+                <a href="https://wa.me/8614715921530" target="_blank" rel="noopener noreferrer" class="btn btn-inquiry" id="inquiryBtn">
+                    <i class="fab fa-whatsapp"></i> Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tabs: 产品视频、说明书、白底图、商品详情、参数 -->
+<section class="product-tabs">
+    <div class="container">
+        <div class="tabs-header">
+            <div class="tab active" data-tab="videos">Product Video</div>
+            <div class="tab" data-tab="manuals">Manual</div>
+            <div class="tab" data-tab="whitebg">White BG Images</div>
+            <div class="tab" data-tab="details">Product Details</div>
+            <div class="tab" data-tab="params">Parameters</div>
+        </div>
+
+        <!-- 多视频及下载 -->
+        <div class="tab-content active" id="videos">
+            <div class="video-grid">
+                {volist name="product_video" id="vo"}
+                <div class="video-card">
+                    <video controls src="{$vo.video_url}" poster="{$vo.cover}"></video>
+                    <div class="video-info">
+                        <div class="video-title">{$vo.title}</div>
+                        <a href="{$vo.video_url}" download="{$vo.title}.mp4" class="download-btn">
+                            <i class="fas fa-download"></i> Download Video
+                        </a>
+                    </div>
+                </div>
+                {/volist}
+            </div>
+        </div>
+
+        <!-- 说明书多下载 - 新增查看PDF按钮（模态框） -->
+        <div class="tab-content" id="manuals">
+            <div class="manual-list">
+                {volist name="product_manual" id="vo"}
+                <div class="manual-item">
+                    <div><h4>{$vo.title}</h4><p>{$vo.profile}</p></div>
+                    <div class="manual-buttons">
+                        <button class="manual-view" data-fileurl="{$vo.file_url}" data-title="{$vo.title}">
+                            <i class="fas fa-eye"></i> View PDF
+                        </button>
+                        <button class="manual-download" data-fileurl="{$vo.file_url}" data-title="{$vo.title}">
+                            <i class="fas fa-download"></i> Download PDF
+                        </button>
+                    </div>
+                </div>
+                {/volist}
+            </div>
+        </div>
+
+        <!-- 白底图集 -->
+        <div class="tab-content" id="whitebg">
+            <div class="whitebg-gallery">
+                {volist name="product_image" id="vo"}
+                <div class="whitebg-item">
+                    <img src="{$vo}" alt="White BG Image {$key+1}">
+                </div>
+                {/volist}
+            </div>
+        </div>
+
+        <!-- 商品详情 -->
+        <div class="tab-content" id="details">
+            <div class="product-description">
+                {$product_info.specs_detail}
+            </div>
+        </div>
+
+        <!-- 参数表 -->
+        <div class="tab-content" id="params">
+            {$product_info.paramters}
+        </div>
+    </div>
+</section>
+
+<!-- Related Products -->
+<section class="related-products">
+    <div class="container"><div class="section-title"><h2>Related Products</h2></div>
+        {if condition="!empty($related_products)"}
+        <div class="products-grid">
+            {volist name="related_products" id="vo"}
+            <a href="{:url('product/detail', ['product_id' => $vo.specs_id])}" class="related-product-link">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{$vo.image_url}" alt="{$vo.specs_name}">
+                    </div>
+                    <div class="product-card-info">
+                        <h3>{$vo.specs_name}</h3>
+                        <div class="product-card-price">${$vo.sale_amount}</div>
+                    </div>
+                </div>
+            </a>
+            {/volist}
+        </div>
+        {else}
+        <div class="products-grid" style="text-align:center; padding:30px 0; color:#999; font-size:16px;">
+            No related products found.
+        </div>
+        {/if}
+    </div>
+</section>
+
+<!-- footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <div class="logo" style="color: white; margin-bottom: 20px;">
+                    <div class="logo-icon">Ch</div>
+                    Chinsede
+                </div>
+                <p>Your journey to natural, radiant skin starts here. Discover the Pure Beauty difference today.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/14GYkWsPKzF/?mibextid=wwXIfr" class="social-icon" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" class="social-icon" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com" class="social-icon" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.whatsapp.com" class="social-icon" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="{:url('index/index')}">Home</a></li>
+                    <li><a href="{:url('index/index')}#about">About Us</a></li>
+                    <li><a href="{:url('index/index')}#advantages">Our Advantages</a></li>
+                    <li><a href="{:url('index/index')}#products">Our Products</a></li>
+                    <li><a href="{:url('index/index')}#contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Our Products</h3>
+                <ul class="footer-links">
+                    {volist name="product_category" id="vo"}
+                    <li><a href='{:url("product/index")}'>{$vo.category_name}</a></li>
+                    {/volist}
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> {$site_phone}</li>
+                    <li><i class="fas fa-envelope"></i> {$site_email}</li>
+                    <li><i class="fab fa-whatsapp"></i> {$site_whatsapp}</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>{$site_copyright}</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ========== PDF预览模态框 ========== -->
+<div id="pdfModal" class="pdf-modal">
+    <div class="pdf-modal-content">
+        <div class="pdf-modal-header">
+            <h3 id="pdfModalTitle">PDF Preview</h3>
+            <button class="close-pdf-modal" id="closePdfModalBtn">&times;</button>
+        </div>
+        <div class="pdf-iframe-container">
+            <div class="pdf-loading" id="pdfLoading">Loading PDF...</div>
+            <iframe id="pdfIframe" src="about:blank" title="PDF Viewer"></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 移动菜单
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const overlay = document.getElementById('menuOverlay');
+    if(menuToggle){
+        menuToggle.onclick = () => { navMenu.classList.toggle('active'); overlay.classList.toggle('active'); };
+        overlay.onclick = () => { navMenu.classList.remove('active'); overlay.classList.remove('active'); };
+    }
+
+    // 缩略图及主媒体切换 + 更新指示器
+    const thumbItems = document.querySelectorAll('.thumbnail');
+    const mediaItems = document.querySelectorAll('.main-media .media-item');
+    const indicatorSpan = document.getElementById('thumbnailIndicator');
+    const totalThumbCount = thumbItems.length;
+
+    function updateIndicator(activeIndex) {
+        indicatorSpan.innerText = `${activeIndex+1}/${totalThumbCount}`;
+    }
+
+    function activateMedia(targetId) {
+        mediaItems.forEach(item => item.classList.remove('active'));
+        const targetElem = document.getElementById(targetId);
+        if (targetElem) targetElem.classList.add('active');
+
+        let activeIdx = 0;
+        thumbItems.forEach((thumb, idx) => {
+            if (thumb.getAttribute('data-target') === targetId) {
+                thumb.classList.add('active');
+                activeIdx = idx;
+            } else {
+                thumb.classList.remove('active');
+            }
+        });
+        updateIndicator(activeIdx);
+
+        const videoEl = document.getElementById('mainVideo');
+        if (targetId === 'mainVideo') {
+            if (videoEl) {
+                if (videoEl.readyState === 0) videoEl.load();
+                videoEl.play().catch(e => console.log('自动播放被阻止', e));
+            }
+        } else {
+            if (videoEl && !videoEl.paused) videoEl.pause();
+        }
+    }
+
+    thumbItems.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+            const target = thumb.getAttribute('data-target');
+            if(target) activateMedia(target);
+        });
+    });
+
+    // 初始化指示器：当前激活的是第一个缩略图（视频）
+    activateMedia('mainVideo');
+
+    const thumbContainer = document.getElementById('imageThumbnails');
+    thumbContainer.addEventListener('click', (e) => {
+        const thumb = e.target.closest('.thumbnail');
+        if (!thumb) return;
+        const target = thumb.getAttribute('data-target');
+        if (target) activateMedia(target);
+    });
+
+    activateMedia('mainVideo');
+
+    // 缩略图左右导航
+    const prevBtn = document.getElementById('thumbnailsPrev');
+    const nextBtn = document.getElementById('thumbnailsNext');
+    let currentCarouselIdx = 0;
+    const perView = 4;
+    function updateCarousel() {
+        if (totalThumbCount <= perView) {
+            if(prevBtn) prevBtn.classList.add('hidden');
+            if(nextBtn) nextBtn.classList.add('hidden');
+            return;
+        }
+        const max = totalThumbCount - perView;
+        const translate = - (currentCarouselIdx * (100 / perView));
+        thumbContainer.style.transform = `translateX(${translate}%)`;
+        prevBtn.classList.toggle('hidden', currentCarouselIdx === 0);
+        nextBtn.classList.toggle('hidden', currentCarouselIdx >= max);
+    }
+    if(prevBtn && nextBtn) {
+        prevBtn.onclick = () => { if(currentCarouselIdx > 0) { currentCarouselIdx -= perView; if(currentCarouselIdx<0) currentCarouselIdx=0; updateCarousel(); } };
+        nextBtn.onclick = () => { if(currentCarouselIdx < totalThumbCount - perView) { currentCarouselIdx += perView; if(currentCarouselIdx > totalThumbCount-perView) currentCarouselIdx = totalThumbCount-perView; updateCarousel(); } };
+    }
+    updateCarousel();
+
+    // 数量与价格
+    const qtyInput = document.getElementById('quantity');
+    const priceSpan = document.getElementById('currentPrice');
+    const basePrice = parseFloat('{$product_info.sale_amount}') || 0;
+    function updatePrice() { let q = parseInt(qtyInput.value) || 1; if(q<1) q=1; if(q>99) q=99; qtyInput.value = q; priceSpan.innerText = (basePrice * q).toFixed(2); }
+    document.getElementById('decreaseQty').onclick = () => { let v = parseInt(qtyInput.value); if(v>1) qtyInput.value = v-1; updatePrice(); };
+    document.getElementById('increaseQty').onclick = () => { let v = parseInt(qtyInput.value); if(v<99) qtyInput.value = v+1; updatePrice(); };
+    qtyInput.onchange = updatePrice;
+    updatePrice();
+
+    // Request Quote 跳转到联系我们页面
+    document.getElementById('inquiryBtn').onclick = () => {
+        // window.location.href = "{:url('index/index')}#contact";
+        window.location.href = "https://wa.me/8614715921530";
+    };
+
+    // Tabs切换
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabs.forEach(tab => {
+        tab.onclick = () => {
+            const target = tab.getAttribute('data-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            tabContents.forEach(c => c.classList.remove('active'));
+            document.getElementById(target).classList.add('active');
+        };
+    });
+
+    // ========== PDF 模态框预览功能 ==========
+    const pdfModal = document.getElementById('pdfModal');
+    const pdfIframe = document.getElementById('pdfIframe');
+    const pdfModalTitle = document.getElementById('pdfModalTitle');
+    const pdfLoading = document.getElementById('pdfLoading');
+    const closePdfModalBtn = document.getElementById('closePdfModalBtn');
+
+    // 关闭模态框函数
+    function closePdfModal() {
+        pdfModal.classList.remove('active');
+        // 清空iframe src，停止加载
+        pdfIframe.src = 'about:blank';
+        pdfLoading.style.display = 'flex';
+    }
+
+    // 打开模态框并加载PDF
+    function openPdfModal(fileUrl, title) {
+        if (!fileUrl) {
+            alert('PDF地址无效，无法预览');
+            return;
+        }
+        pdfModalTitle.textContent = title || 'PDF Preview';
+        pdfModal.classList.add('active');
+        pdfLoading.style.display = 'flex';
+        // 设置iframe src，触发加载
+        pdfIframe.src = fileUrl;
+        // iframe加载完成后隐藏loading
+        pdfIframe.onload = function() {
+            pdfLoading.style.display = 'none';
+        };
+        pdfIframe.onerror = function() {
+            pdfLoading.style.display = 'none';
+            alert('PDF加载失败，请检查网络或文件地址');
+        };
+    }
+
+    // 绑定查看按钮
+    const viewButtons = document.querySelectorAll('.manual-view');
+    viewButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const fileUrl = btn.getAttribute('data-fileurl');
+            let title = btn.getAttribute('data-title');
+            if (!title) {
+                const manualItem = btn.closest('.manual-item');
+                if (manualItem) {
+                    const titleElem = manualItem.querySelector('h4');
+                    if (titleElem) title = titleElem.innerText.trim();
+                }
+            }
+            if (!title) title = 'Document';
+            openPdfModal(fileUrl, title);
+        });
+    });
+
+    // 关闭模态框事件
+    closePdfModalBtn.addEventListener('click', closePdfModal);
+    // 点击模态框背景关闭（点击遮罩层）
+    pdfModal.addEventListener('click', (e) => {
+        if (e.target === pdfModal) {
+            closePdfModal();
+        }
+    });
+    // ESC键关闭
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && pdfModal.classList.contains('active')) {
+            closePdfModal();
+        }
+    });
+
+    // ================= PDF下载功能（保持不变） =================
+    async function downloadFileAsBlob(fileUrl, fileName, btn) {
+        if (btn.disabled) return;
+        const originalHTML = btn.innerHTML;
+        try {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Loading...';
+            const response = await fetch(fileUrl, {
+                method: 'GET',
+                credentials: 'same-origin',
+                mode: 'cors'
+            });
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            const blob = await response.blob();
+            let finalFileName = fileName.trim();
+            if (!finalFileName.toLowerCase().endsWith('.pdf')) finalFileName += '.pdf';
+            finalFileName = finalFileName.replace(/[\\/:*?"<>|]/g, '_');
+            const blobUrl = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = blobUrl;
+            link.download = finalFileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(blobUrl);
+        } catch (error) {
+            console.error('PDF下载失败:', error);
+            const shouldOpen = confirm(`无法自动下载，是否在新窗口打开文件？\n您可手动保存为 "${fileName}.pdf"`);
+            if (shouldOpen) window.open(fileUrl, '_blank');
+            else alert('下载失败，请稍后重试或联系客服。');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
+        }
+    }
+
+    const downloadButtons = document.querySelectorAll('.manual-download');
+    downloadButtons.forEach(btn => {
+        const newBtn = btn.cloneNode(true);
+        btn.parentNode.replaceChild(newBtn, btn);
+        newBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const fileUrl = newBtn.getAttribute('data-fileurl');
+            let title = newBtn.getAttribute('data-title');
+            if (!title || title.trim() === '') {
+                const manualItem = newBtn.closest('.manual-item');
+                if (manualItem) {
+                    const titleElem = manualItem.querySelector('h4');
+                    if (titleElem) title = titleElem.innerText.trim();
+                }
+            }
+            if (!title) title = 'product_manual';
+            let safeTitle = title.replace(/[\\/:*?"<>|]/g, '_').substring(0, 200);
+            if (!safeTitle) safeTitle = 'product_manual';
+            downloadFileAsBlob(fileUrl, safeTitle, newBtn);
+        });
+    });
+
+    // ========== 富文本表格响应式包装 ==========
+    function wrapTablesForResponsive(containerSelector) {
+        const containers = document.querySelectorAll(containerSelector);
+        containers.forEach(container => {
+            const tables = container.querySelectorAll('table');
+            tables.forEach(table => {
+                if (table.parentElement && table.parentElement.classList &&
+                    table.parentElement.classList.contains('table-responsive-wrapper')) {
+                    return;
+                }
+                const wrapper = document.createElement('div');
+                wrapper.className = 'table-responsive-wrapper';
+                table.parentNode.insertBefore(wrapper, table);
+                wrapper.appendChild(table);
+            });
+        });
+    }
+    function fixImagesOverflow(containerSelector) {
+        const containers = document.querySelectorAll(containerSelector);
+        containers.forEach(container => {
+            const imgs = container.querySelectorAll('img');
+            imgs.forEach(img => {
+                if (!img.style.maxWidth) {
+                    img.style.maxWidth = '100%';
+                    img.style.height = 'auto';
+                }
+            });
+        });
+    }
+    function fixVideosWidth(containerSelector) {
+        const containers = document.querySelectorAll(containerSelector);
+        containers.forEach(container => {
+            const videos = container.querySelectorAll('video');
+            videos.forEach(video => {
+                if (!video.style.width && video.offsetWidth > container.offsetWidth) {
+                    video.style.width = '100%';
+                    video.style.height = 'auto';
+                }
+            });
+        });
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        wrapTablesForResponsive('.product-description, #params');
+        fixImagesOverflow('.product-description, #params');
+        fixVideosWidth('.product-description, #params');
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                setTimeout(() => {
+                    wrapTablesForResponsive('.product-description, #params');
+                    fixImagesOverflow('.product-description, #params');
+                    fixVideosWidth('.product-description, #params');
+                }, 100);
+            });
+        });
+    });
+</script>
+</body>
+</html>

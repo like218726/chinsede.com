@@ -1,0 +1,241 @@
+{include file="Public/base" /}
+<block name="main">
+    <fieldset class="layui-elem-field layui-field-title" style="margin-top: 10px;">
+        <legend>属性说明书</legend>
+    </fieldset>
+    <div class="demoTable layui-form">
+        <div class="layui-inline">
+            <div class="layui-input-inline">
+                <input name="title" id="title" placeholder="请填写分标题" autocomplete="off" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-inline">
+            <div class="layui-input-inline">
+                <input name="specs_code" id="specs_code" placeholder="请填写属性编码" autocomplete="off" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-inline">
+            <div class="layui-input-inline">
+                <select id="status" name="status">
+                    <option value="">请选择状态</option>
+                    {volist name="status" id="vo"}
+                    <option value="{$key}">{$vo}</option>
+                    {/volist}
+                </select>
+            </div>
+        </div>
+        <div class="layui-inline">
+            <div class="layui-input-inline">
+                <button class="layui-btn" data-type="reload">立即提交</button>
+                <button type="reset" class="layui-btn layui-btn-primary search_reset">重置</button>
+            </div>
+        </div>
+    </div>
+    <table class="layui-hide" id="lists" lay-filter="test"></table>
+</block>
+<block name="myScript">
+    <script type="text/html" id="toolbar">
+        <div class="layui-btn-container">
+            <button class="layui-btn layui-btn-sm api-add" data-title="新增">添加</button>
+        </div>
+    </script>
+
+    <script type="text/html" id="toolDemo">
+        <div class="layui-clear-space">
+            <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+            <a class="layui-btn layui-btn-xs" lay-event="more">
+                更多
+                <i class="layui-icon layui-icon-down"></i>
+            </a>
+        </div>
+    </script>
+
+    <script>
+        layui.use(['table', 'dropdown', 'form'], function(){
+            var table = layui.table;
+            var dropdown = layui.dropdown;
+            var form = layui.form;   // 获取 form 对象
+
+            table.render({
+                elem: '#lists'
+                ,url:'{:url("ajaxGetIndex")}'
+                ,toolbar: '#toolbar'
+                ,defaultToolbar: ['filter']
+                ,title: '属性说明书'
+                ,skin: 'line'
+                ,even: true
+                ,totalRow: true
+                ,cols: [[
+                    {type:'checkbox', fixed: 'left'}
+                    ,{field:'manual_id', title: '自增ID', fixed: 'left', width: 100, totalRow:'合计：', sort: true}
+                    ,{field:'title', title: '标题', sort: true}
+                    ,{field:'profile', title: '简介', sort: true}
+                    ,{field:'specs_code', title: '属性编码', sort: true}
+                    ,{field:'status', title: '状态', totalRow: '状态：<span class="layui-badge-rim">开启：{{= d.TOTAL_ROW.era.status_on }} </span> <span class="layui-badge-rim">关闭：{{= d.TOTAL_ROW.era.status_off }}</span>',sort: true}
+                    ,{fixed: 'right', title:'操作', width: 134, minWidth: 125, templet: '#toolDemo'}
+                ]]
+                ,loading: true
+                ,page: { //支持传入 laypage 组件的所有参数（某些参数除外，如：jump/elem） - 详见文档
+                    layout: ['limit', 'count', 'prev', 'page', 'next', 'skip'] //自定义分页布局
+                    ,limit: 1000 //默认每页显示的条数
+                    ,limits: [1000,2000,3000,6000,9000]
+                    ,groups: 20 //只显示 1 个连续页码
+                    ,first: '首页' //不显示首页 false
+                    ,last: '尾页' //不显示尾页 false
+
+                }
+                ,id: 'Reload'
+            });
+
+            $('.demoTable .layui-btn').on('click', function(){
+                var status = $('#status').val();
+                var title = $('#title').val();
+                var specs_code = $("#specs_code").val();
+                table.reload('Reload', {
+                    url: '{:url("ajaxGetIndex")}'
+                    // ,methods:"post"
+                    ,request: {
+                        pageName: 'page' //页码的参数名称，默认：page
+                        ,limitName: 'limit' //每页数据量的参数名，默认：limit
+                    }
+                    ,where:{
+                        status: status
+                        ,title: title
+                        ,specs_code: specs_code
+                    }
+                    ,page: {
+                        curr: 1
+                    }
+                });
+            })
+
+            //表单重置
+            $(".search_reset").on('click', function(){
+                $('#status').val('');
+                $('#title').val('');
+                $("#specs_code").val('');
+
+                // 重新渲染所有 select 组件，使界面显示与 value 同步
+                form.render('select');
+
+                table.reload('Reload', {
+                    url: '{:url("ajaxGetIndex")}'
+                    // ,methods:"post"
+                    ,request: {
+                        pageName: 'page' //页码的参数名称，默认：page
+                        ,limitName: 'limit' //每页数据量的参数名，默认：limit
+                    }
+                    ,where:{
+                        status: ''
+                        ,title: ''
+                        ,specs_code: ''
+                    }
+                    ,page: {
+                        curr: 1
+                    }
+                });
+            });
+
+            //添加
+            layui.use(['layer'], function() {
+                $('.api-add').on('click', function () {
+                    var ownObj = $(this);
+                    layer.open({
+                        type: 2,
+                        title: ownObj.attr('data-title'),
+                        area: ['80%', '80%'],
+                        maxmin: true,
+                        content: '{:url("add")}'
+                    });
+                });
+
+
+            })
+
+            //行内按钮
+            table.on('tool(test)', function(obj){
+                var data = obj.data;
+                if(obj.event === 'edit'){
+                    update(data.manual_id);
+                } else if(obj.event === 'more') {
+                    // 更多 - 下拉菜单
+                    dropdown.render({
+                        elem: this, // 触发事件的 DOM 对象
+                        show: true, // 外部事件触发即显示
+                        data: [{
+                            title: '状态',
+                            id: 'status'
+                        }, {
+                            title: '删除',
+                            id: 'del'
+                        }],
+                        click: function (row_data) {
+                            if (row_data.id === 'status') {
+                                layer.confirm('您确定要更新该记录的状态吗？',{title: '状态'}, function(index){
+                                    Ustatus(data.manual_id,data.status);
+                                    layer.close(index);
+                                });
+                            } else if (row_data.id === 'del') {
+                                layer.confirm('您确定要删除该记录吗？', {title:'删除'}, function (index) {
+                                    del(data.manual_id);
+                                });
+                            }
+                        },
+                    })
+                }
+            });
+        });
+
+        //编辑
+        function update(manual_id) {
+            var ownObj = $(this);
+            layer.open({
+                type: 2,
+                area: ['80%', '80%'],
+                title: '编辑',
+                maxmin: true,
+                content: "{:url('edit')}"+'?manual_id='+manual_id
+            });
+        }
+
+        //删除
+        function del(manual_id){
+            $.ajax({
+                type: "POST",
+                url: "{:url('del')}",
+                data: {manual_id:manual_id},
+                success: function(msg){
+                    if( msg.code == 1 ){
+                        location.reload();
+                    }else{
+                        layer.msg(msg.msg, {
+                            icon: 5,
+                            shade: [0.6, '#393D49'],
+                            time:1500
+                        });
+                    }
+                }
+            });
+        }
+
+        //状态
+        function Ustatus(manual_id){
+            $.ajax({
+                type: "POST",
+                url: "{:url('status')}",
+                data: {manual_id:manual_id},
+                success: function(msg){
+                    if( msg.code == 1 ){
+                        location.reload();
+                    }else{
+                        layer.msg(msg.msg, {
+                            icon: 5,
+                            shade: [0.6, '#393D49'],
+                            time:1500
+                        });
+                    }
+                }
+            });
+        }
+    </script>
+</block>

@@ -1,0 +1,187 @@
+{include file="Public/base" /}
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <div class="layui-field-box">
+            <form class="layui-form" action="">
+                {if condition="isset($detail['profit_id'])"}
+                    <input type="hidden" name="profit_id" value="{$detail['profit_id']}">
+                {/if}
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 数量</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="quantity" maxlength="11" value="{$detail['quantity']?$detail['quantity']:''}" placeholder="请输入数量" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 客户名称</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="customer_name" maxlength="255" required value="{$detail['customer_name']?$detail['customer_name']:''}" lay-verify="required" placeholder="请输入客户名称" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 下单时间</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="order_time" maxlength="20" required value="{$detail['order_time']?$detail['order_time']:''}" lay-verify="required" id="ID-laydate-type-datetime" placeholder="请选择下单时间，格式yyyy-MM-dd HH:mm:ss" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 货款到账</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="payment_received_amount" maxlength="20" required value="{$detail['payment_received_amount']?$detail['payment_received_amount']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 采购成本</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="procurement_cost" maxlength="20" required value="{$detail['procurement_cost']?$detail['procurement_cost']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 运输费用</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="shipping_cost" maxlength="20" required value="{$detail['shipping_cost']?$detail['shipping_cost']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 报销金额</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="reimbursement_amount" maxlength="20" required value="{$detail['reimbursement_amount']?$detail['reimbursement_amount']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 盈利金额</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="profit_amount" maxlength="20" required value="{$detail['profit_amount']?$detail['profit_amount']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 提成3%</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="commission_3_percent" maxlength="20" required value="{$detail['commission_3_percent']?$detail['commission_3_percent']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 团队提成8%</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="team_commission_8_percent" maxlength="20" required value="{$detail['team_commission_8_percent']?$detail['team_commission_8_percent']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 业务提成30%</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="sales_commission_30_percent" maxlength="20" required value="{$detail['sales_commission_30_percent']?$detail['sales_commission_30_percent']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 总利润</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="total_profit" maxlength="20" required value="{$detail['total_profit']?$detail['total_profit']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 房租成本</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="rent_cost" maxlength="20" required value="{$detail['rent_cost']?$detail['rent_cost']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 未平帐</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="unsettled_balance" maxlength="20" required value="{$detail['unsettled_balance']?$detail['unsettled_balance']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 传媒到账</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="media_receipt_amount" maxlength="20" required value="{$detail['media_receipt_amount']?$detail['media_receipt_amount']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 服务费</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="service_fee" maxlength="20" required value="{$detail['service_fee']?$detail['service_fee']:''}" lay-verify="required" placeholder="￥" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item layui-form-text">
+                    <label class="layui-form-label"><span style="color:red">*</span> 备注</label>
+                    <div class="layui-input-block">
+                        <textarea placeholder="请输入备注" name="remarks" class="layui-textarea">{$detail['remarks']?$detail['remarks']:''}</textarea>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="admin-form">立即提交</button>
+                        <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </fieldset>
+</block>
+<block name="myScript">
+    {if condition="isset($detail['profit_id'])"}
+        <script>
+            layui.use('form', function(){
+                var form = layui.form;
+                var laydate = layui.laydate;
+                // 日期时间选择器
+                laydate.render({
+                    elem: '#ID-laydate-type-datetime',
+                    type: 'datetime'
+                });
+                form.on('submit(admin-form)', function(data){
+                    $.ajax({
+                        type: "POST",
+                        url: '{:url("edit")}',
+                        data: data.field,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#ff5722'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+        {else /}
+        <script>
+            layui.use('form', function(){
+                var form = layui.form;
+                var laydate = layui.laydate;
+                // 日期时间选择器
+                laydate.render({
+                    elem: '#ID-laydate-type-datetime',
+                    type: 'datetime'
+                });
+                form.on('submit(admin-form)', function(data){
+                    $.ajax({
+                        type: "POST",
+                        url: '{:url("add")}',
+                        data: data.field,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#ff5722'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+    {/if}
+</block>

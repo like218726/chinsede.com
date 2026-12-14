@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="{$site_key}">
+    <meta name="author" content="Shenzhen Youjin Youshui Culture Co., Ltd.">
+    <meta name="description" content="{$site_desc}">
+    <title>{$site_title}</title>
+    <link rel="stylesheet" href="/static/index/plugins/layui/css/layui.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="{$site_icon}" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --main-color: #ff8888;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 136, 136, 0.4);
+        }
+        .btn:hover {
+            background: #2575fc;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 117, 252, 0.4);
+        }
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f8f8f8;
+        }
+        body.no-scroll {
+            overflow: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        /* header */
+        header {
+            background: linear-gradient(135deg, var(--main-color) 0%, #2575fc 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .logo-icon {
+            background: white;
+            color: var(--main-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav ul li {
+            margin-left: 25px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+            width: calc(100% - 40px);
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        nav ul li:last-child a::after {
+            display: none;
+        }
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ===== 视频 Banner 样式（隐藏） ===== */
+        .video-background {
+            position: relative;
+            height: 92vh;
+            overflow: hidden;
+            margin-top: 0;
+        }
+        .video-background .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .video-background .btn:hover {
+            background: #2575fc;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .video-background .company-faith {
+            font-size: 80px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+            text-shadow: 1px 1px 1px #919191, 1px 2px 1px #919191, 1px 3px 1px #919191, 1px 4px 1px #919191, 1px 5px 1px #919191, 1px 6px 1px #919191, 1px 18px 6px rgba(16,16,16,0.4), 1px 22px 10px rgba(16,16,16,0.2), 1px 25px 35px rgba(16,16,16,0.2);
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            -ms-background-clip: text;
+            background-clip: text;
+        }
+        .video-background .video-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+        }
+        .video-background .video-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        .video-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            object-fit: cover;
+        }
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+        .video-content {
+            position: relative;
+            z-index: 3;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+        .video-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 4;
+            display: flex;
+            gap: 10px;
+        }
+        .video-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .video-btn:hover {
+            background: var(--main-color);
+            transform: scale(1.1);
+        }
+        .video-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 4;
+            color: white;
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        /* ===== 单张图片 Banner 样式（隐藏） ===== */
+        .image-banner {
+            position: relative;
+            height: 92vh;
+            overflow: hidden;
+            margin-top: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .image-banner .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 2;
+        }
+        .image-banner .banner-content {
+            position: relative;
+            z-index: 3;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+        .image-banner .company-faith {
+            font-size: 80px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 1px 1px 1px #919191, 1px 2px 1px #919191, 1px 3px 1px #919191, 1px 4px 1px #919191, 1px 5px 1px #919191, 1px 6px 1px #919191, 1px 18px 6px rgba(16,16,16,0.4), 1px 22px 10px rgba(16,16,16,0.2), 1px 25px 35px rgba(16,16,16,0.2);
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            -ms-background-clip: text;
+            background-clip: text;
+        }
+        .image-banner h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .image-banner .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 136, 136, 0.4);
+            margin-top: 10px;
+        }
+        .image-banner .btn:hover {
+            background: #2575fc;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 117, 252, 0.4);
+        }
+        @media (max-width: 992px) {
+            .image-banner .company-faith { font-size: 60px; }
+            .image-banner h1 { font-size: 40px; }
+        }
+        @media (max-width: 768px) {
+            .image-banner { height: 70vh; }
+            .image-banner .company-faith { font-size: 36px; }
+            .image-banner h1 { font-size: 28px; }
+            .image-banner .btn { padding: 10px 28px; font-size: 14px; }
+        }
+        @media (max-width: 576px) {
+            .image-banner { height: 80vh; }
+            .image-banner .company-faith { font-size: 24px; }
+            .image-banner h1 { font-size: 20px; }
+            .image-banner .btn { padding: 8px 20px; font-size: 12px; }
+        }
+
+        /* ===== 多图轮播 Banner 样式（当前可见） ===== */
+        .banner-slider-wrapper {
+            position: relative;
+            height: 92vh;
+            overflow: hidden;
+            margin-top: 0;
+            background: #1a1a2e;
+        }
+        .banner-slider {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease-in-out;
+        }
+        .banner-slide {
+            flex: 0 0 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        .banner-slide .banner-content {
+            position: relative;
+            z-index: 3;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+            pointer-events: none;
+        }
+        .banner-slide .company-faith {
+            font-size: 80px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 1px 1px 1px #919191, 1px 2px 1px #919191, 1px 3px 1px #919191, 1px 4px 1px #919191, 1px 5px 1px #919191, 1px 6px 1px #919191, 1px 18px 6px rgba(16,16,16,0.4), 1px 22px 10px rgba(16,16,16,0.2), 1px 25px 35px rgba(16,16,16,0.2);
+            -webkit-background-clip: text;
+            -moz-background-clip: text;
+            -ms-background-clip: text;
+            background-clip: text;
+        }
+        .banner-slide h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .banner-slide .btn {
+            display: inline-block;
+            background: var(--main-color);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 136, 136, 0.4);
+            margin-top: 10px;
+            pointer-events: auto;
+        }
+        .banner-slide .btn:hover {
+            background: #2575fc;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 117, 252, 0.4);
+        }
+        .banner-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 136, 136, 0.7);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .banner-arrow:hover {
+            background: var(--main-color);
+            transform: translateY(-50%) scale(1.05);
+        }
+        .banner-arrow.prev { left: 20px; }
+        .banner-arrow.next { right: 20px; }
+        .banner-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 12px;
+        }
+        .banner-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+        .banner-dot.active {
+            background: var(--main-color);
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(255, 136, 136, 0.6);
+        }
+        .banner-dot:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+        @media (max-width: 992px) {
+            .banner-slide .company-faith { font-size: 60px; }
+            .banner-slide h1 { font-size: 40px; }
+            .banner-arrow { width: 42px; height: 42px; font-size: 16px; }
+        }
+        @media (max-width: 768px) {
+            .banner-slider-wrapper { height: 70vh; }
+            .banner-slide .company-faith { font-size: 36px; }
+            .banner-slide h1 { font-size: 28px; }
+            .banner-slide .btn { padding: 10px 28px; font-size: 14px; }
+            .banner-arrow { width: 36px; height: 36px; font-size: 14px; }
+            .banner-arrow.prev { left: 10px; }
+            .banner-arrow.next { right: 10px; }
+            .banner-dot { width: 12px; height: 12px; }
+        }
+        @media (max-width: 576px) {
+            .banner-slider-wrapper { height: 80vh; }
+            .banner-slide .company-faith { font-size: 24px; }
+            .banner-slide h1 { font-size: 20px; }
+            .banner-slide .btn { padding: 8px 20px; font-size: 12px; }
+            .banner-arrow { width: 30px; height: 30px; font-size: 12px; }
+            .banner-dot { width: 10px; height: 10px; gap: 8px; }
+        }
+
+        /* ===== 通用隐藏类 ===== */
+        .element-display {
+            display: none !important;
+        }
+
+        /* ===== 其余样式（about, products, advantages, contact, footer） ===== */
+        .section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 {
+            font-size: 36px;
+            color: #333;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--main-color), #2575fc);
+        }
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-image {
+            position: relative;
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 40vh;
+        }
+        .about-video {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        #about ul {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            list-style: none;
+            width: 100%;
+            margin-top: 40px;
+        }
+        #about ul li {
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        #about ul li:hover {
+            transform: translateY(-5px);
+        }
+        #about ul li img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        #about ul li img:hover {
+            transform: scale(1.05);
+        }
+        .advantages {
+            background-color: #f0f4f8;
+        }
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+        .advantage-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .advantage-card:hover {
+            transform: translateY(-10px);
+        }
+        .products-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--main-color), #2575fc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 30px;
+        }
+        .products-icon img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+        }
+        .advantage-icon {
+            width: 100%;
+            max-width: 360px;
+            height: 240px;
+            margin: 0 auto 0px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .advantage-icon img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+        }
+        .advantage-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .advantage-card p {
+            color: #666;
+            font-size: 12px;
+        }
+        .contact-section {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        .contact-form {
+            flex: 0.5;
+            min-width: 300px;
+        }
+        .contact-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            width: calc(50% - 8px);
+        }
+        .contact-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--main-color), #2575fc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            margin-right: 15px;
+        }
+        .contact-details h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-control:focus {
+            border-color: var(--main-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+        }
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 40px 0 20px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to right, var(--main-color), #2575fc);
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--main-color);
+        }
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2c2c54;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--main-color), #2575fc);
+            transform: translateY(-5px);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2c2c54;
+            color: #aaa;
+            font-size: 14px;
+        }
+        .element-show {
+            visibility: hidden;
+        }
+        .form-error {
+            color: #ff4757;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+        }
+        .qr-code {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+            display: none;
+            width: 160px;
+            height: 160px;
+            transition: all 0.3s ease;
+        }
+        .qr-code:after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+        }
+        .qr-code img {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+        }
+        @media (hover: none) {
+            .qr-code {
+                width: 140px;
+                height: 140px;
+                padding: 10px;
+            }
+            .qr-code img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+        .mobile-qr-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .mobile-qr-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 80%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .mobile-qr-container img {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 15px;
+        }
+        .mobile-qr-container .close-btn {
+            background: var(--main-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            width: 100%;
+        }
+        .product-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            background: #fff;
+            height: 100%;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        .product-video-container {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            background: #000;
+        }
+        .product-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .video-control-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.65);
+            display: flex;
+            padding: 10px;
+            justify-content: space-between;
+            transition: opacity 0.3s ease;
+            opacity: 0.8;
+        }
+        .video-control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .video-control-btn:hover {
+            background: var(--main-color);
+            transform: scale(1.1);
+        }
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            background: #fff;
+        }
+        .product-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+            text-align: center;
+            line-height: 1.4;
+            max-height: 5.4em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            word-break: break-word;
+            white-space: normal;
+        }
+        .product-info p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+        .play-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            border: none;
+            color: var(--main-color);
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+        .more-products {
+            text-align: center;
+            margin-top: 40px;
+        }
+        @media (max-width: 992px) {
+            .banner-content h1 {
+                font-size: 36px;
+            }
+            .about-content {
+                flex-direction: column;
+            }
+            .contact-section {
+                flex-direction: column;
+            }
+            .about-image {
+                height: 60vh !important;
+            }
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-control-btn {
+                width: 45px;
+                height: 45px;
+            }
+            .play-btn {
+                width: 60px;
+                height: 60px;
+            }
+            .menu-toggle {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 1001;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 50%;
+                width: 50px;
+                height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+            }
+            .menu-toggle:hover {
+                background: rgba(255, 255, 255, 0.4);
+                transform: scale(1.1);
+            }
+            .menu-toggle.active {
+                background: rgba(255, 255, 255, 0.3);
+                transform: rotate(90deg);
+            }
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 50%;
+                height: 100%;
+                z-index: 1002;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                padding-top: 70px;
+                max-height: none;
+                overflow-y: auto;
+                margin-top: 0;
+            }
+            nav.active {
+                max-height: 500px;
+                padding-top: 15px;
+                transform: translateX(0);
+            }
+            .menu-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+            }
+            .menu-overlay.active {
+                display: block;
+            }
+            nav ul {
+                flex-direction: column;
+                padding-left: 20px;
+                text-align: left;
+            }
+            nav ul li {
+                margin: 8px 0;
+                width: 100%;
+            }
+            nav ul li a {
+                display: block;
+                padding: 15px 20px;
+                width: 100%;
+                border-left: 3px solid transparent;
+                transition: all 0.3s ease;
+            }
+            nav ul li a:hover {
+                border-left: 3px solid #fff;
+                background: rgba(255, 255, 255, 0.1);
+                padding-left: 30px;
+            }
+            nav ul li a:hover,
+            nav ul li a.active {
+                background: rgba(255, 255, 255, 0.3);
+                transform: translateX(5px);
+            }
+            .menu-toggle {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 1002;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 50%;
+                width: 50px;
+                height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+            }
+            nav.active {
+                background: #ff7788;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                margin-top: 100px;
+                padding-bottom: 15px;
+                box-shadow: 0 5px 15px rgba(0, -9, -13, 0.5);
+            }
+            nav ul li {
+                margin: 8px 0;
+                width: 100%;
+            }
+            nav ul li a {
+                margin: 5px 0;
+                border-radius: 0;
+                border-left: 3px solid transparent;
+                transition: all 0.3s ease;
+            }
+            nav ul li a:hover {
+                border-left: 3px solid #fff;
+            }
+            .banner {
+                height: 60vh;
+            }
+            .banner-content h1 {
+                font-size: 28px;
+            }
+            .video-background .company-faith {
+                font-size: 42px;
+            }
+            #playBtn {
+                z-index: 24;
+            }
+            .video-caption {
+                z-index: 1;
+            }
+            #about ul {
+                grid-template-columns: 1fr;
+            }
+            .section {
+                padding: 20px 0;
+            }
+            .section-title h2 {
+                font-size: 28px;
+            }
+            .contact-method {
+                width: 100%;
+            }
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+            .element-show {
+                display: none;
+            }
+            .footer-content {
+                flex-direction: column;
+            }
+            .footer-column:not(:first-child) {
+                margin-top: 20px;
+            }
+            .qr-code {
+                position: fixed;
+                bottom: auto;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 180px;
+                height: 180px;
+                z-index: 1001;
+                text-align: center;
+            }
+            .qr-code:after {
+                display: none;
+            }
+        }
+        @media (max-width: 576px) {
+            nav ul {
+                flex-wrap: wrap;
+            }
+            nav ul li {
+                margin: 5px;
+            }
+            .banner-content h1 {
+                font-size: 24px;
+            }
+            .banner-content p {
+                font-size: 16px;
+            }
+            .section-title h2 {
+                font-size: 24px;
+            }
+            .logo {
+                font-size: 22px;
+            }
+            .banner {
+                height: 50vh;
+            }
+            .company-faith {
+                margin-bottom: 10px;
+            }
+            .mobile-qr-container {
+                position: absolute;
+                top: 30%;
+                left: 12%;
+                overflow: hidden;
+            }
+            .about-image {
+                height: 40vh !important;
+            }
+        }
+        @media (min-width: 769px) {
+            nav ul li {
+                margin-left: 30px;
+            }
+            .mobile-qr-container {
+                position: absolute;
+                top: 30%;
+                left: 12%;
+                overflow: hidden;
+            }
+            .about-image {
+                height: 40vh !important;
+            }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animated {
+            animation: fadeIn 0.6s ease-out;
+        }
+        .show-detail {
+            margin-top: auto;
+            margin-bottom: 0;
+            color: var(--main-color);
+            font-weight: 500;
+            text-align: center;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<!-- header -->
+<header>
+    <div class="container header-container">
+        <div class="logo">
+            <div class="logo-icon element-display">CH</div>
+            Chinsede
+        </div>
+        <nav id="navMenu">
+            <ul>
+                <li><a href="#" onclick="window.location.reload()">Home</a></li>
+                <li class="element-display"><a href="#about">About Us</a></li>
+                <li><a href="#advantages">Our Advantages</a></li>
+                <li><a href="#products">Our Products</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- ===== 1. 视频 Banner（已隐藏） ===== -->
+<section class="video-background element-display" style="margin-top: 0">
+    <video id="backgroundVideo" autoplay muted playsinline webkit-playsinline x5-playsinline loop poster="{$banner_single.image_url}">
+        <source src="{$banner_single.video_url}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="video-overlay"></div>
+    <div class="video-content">
+        <div class="company-faith" style="margin-bottom: 20px;">{$banner_single.banner_title}</div>
+        <h1>{$banner_single.banner_faith}</h1>
+        <p class="element-show">Pure Beauty offers high-quality products and excellent services, dedicated to enhance your natural radiance without compromise.</p>
+        <a href="{$banner_single.url}" class="btn">Explore Our Products</a>
+    </div>
+    <div class="video-controls">
+        <button id="playBtn" class="video-btn" title="Pause video"><i class="fas fa-pause"></i></button>
+        <button id="muteBtn" class="video-btn" title="Unmute sound"><i class="fas fa-volume-mute"></i></button>
+    </div>
+    <div class="video-caption">{$banner_single.banner_caption}</div>
+</section>
+
+<!-- ===== 2. 多图轮播 Banner（当前可见） ===== -->
+<div class="banner-slider-wrapper" id="bannerWrapper">
+    <div class="banner-slider" id="bannerSlider">
+        <!-- 由 JavaScript 动态生成 -->
+    </div>
+    <div class="banner-overlay"></div>
+    <button class="banner-arrow prev" id="bannerPrev"><i class="fas fa-chevron-left"></i></button>
+    <button class="banner-arrow next" id="bannerNext"><i class="fas fa-chevron-right"></i></button>
+    <div class="banner-dots" id="bannerDots"></div>
+</div>
+
+<!-- ===== 3. 单张图片 Banner（恢复并隐藏） ===== -->
+<section class="image-banner element-display" style="background-image: url('{$banner_single.image_url}');">
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+        <div class="company-faith">{$banner_single.banner_title}</div>
+        <h1>{$banner_single.banner_faith}</h1>
+        <a href="{$banner_single.url}" class="btn">Explore Our Products</a>
+    </div>
+</section>
+
+<!-- ===== about us（隐藏） ===== -->
+<section id="about" class="section element-display">
+    <div class="container">
+        <div class="section-title">
+            <h2>About Pure Beauty</h2>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3 class="element-display">Our Pure Beauty</h3>
+                <p style="margin-top: 8%;"><span style="font-size: 28px; font-weight: bolder;">F</span>ounded in 2012, Pure Beauty is a One-Stop chain supplier who offers wide selection of Beauty Devices including EMS Body Shaping, Laser Hair Removal, Facial care, Tattoo Removal, Breast&Butt Lifting and more. Ceritified by ISO, FDA, UKCA, CE, ROHS and EPR.</p>
+                <p style="margin-top: 2%;"><span style="font-size: 28px; font-weight: bolder;">W</span>ith one-stop chain from production to selling, Pure Beauty has win the great reputation from customers all over the world.</p>
+                <p style="margin-top: 8%;"><img class="element-display" src="/static/index/images/pure-beauty-company-profile.jpg" style="width:100%;" alt="Pure Beauty company profile" onclick=getBigIcon($(this))></p>
+            </div>
+            <div class="about-image">
+                <video class="about-video" autoplay muted playsinline webkit-playsinline x5-playsinline loop>
+                    <source src="/static/index/images/company-team.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+        <ul>
+            <li class="element-display"><img loading="lazy" src="/static/index/images/emszero.jpg" alt="EMS body shaping" onclick=getBigIcon($(this))></li>
+            <li class="element-display"><img loading="lazy" src="/static/index/images/ems-body-sculpting machine.jpg" alt="ems body sculpting machine" onclick=getBigIcon($(this))></li>
+            <li class="element-display"><img loading="lazy" src="/static/index/images/warehouse-products.jpg" alt="warehouse products" onclick=getBigIcon($(this))></li>
+            <li class="element-display"><img loading="lazy" src="/static/index/images/products-packages.jpg" alt="products-packages" onclick=getBigIcon($(this))></li>
+            <li class="element-display"><img loading="lazy" src="/static/index/images/products-packages-2.jpg" alt="products-packages-2" onclick=getBigIcon($(this))></li>
+            <li class="element-display"><img loading="lazy" src="/static/index/images/warehouse.jpg" alt="facilities" onclick=getBigIcon($(this))></li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===== our products ===== -->
+<section id="products" class="section advantages">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Products</h2>
+        </div>
+        <div class="products-grid">
+            {volist name="product_hit" id="vo"}
+            <div class="product-card">
+                <div class="product-video-container">
+                    <video class="product-video" playsinline webkit-playsinline x5-playsinline loop muted poster="{$vo.image_url}">
+                        <source src="{$vo.video_url}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="play-overlay">
+                        <button class="play-btn"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="video-control-bar">
+                        <button class="video-control-btn play-pause-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="video-control-btn mute-btn">
+                            <i class="fas fa-volume-mute"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href='{:url("product/detail", ["product_id" => $vo["specs_id"]])}'>
+                    <div class="product-info">
+                        <h3>{$vo.specs_name}</h3>
+                        <p class="show-detail">show detail</p>
+                        <p class="element-display">Advanced body contouring technology that helps tone muscles and reduce cellulite. Certified by FDA, UKCA, CE, ROHS and EPR.</p>
+                    </div>
+                </a>
+            </div>
+            {/volist}
+        </div>
+        <div class="more-products">
+            <a href='{:url("product/index")}' class="btn">More Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== our advantages ===== -->
+<section id="advantages" class="section advantages">
+    <div class="container">
+        <div class="section-title">
+            <h2>Why Choose Us</h2>
+        </div>
+        <div class="advantages-grid">
+            {volist name="advantage" id="vo"}
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <img loading="lazy" src="{$vo.image_url}" alt="Premium Quality" onclick=getBigIcon($(this))>
+                </div>
+                <h3>{$vo.advantage_title}</h3>
+                <p>{$vo.advantage_profile}</p>
+            </div>
+            {/volist}
+        </div>
+    </div>
+</section>
+
+<!-- ===== contact us ===== -->
+<section id="contact" class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+        </div>
+        <div class="contact-section">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p>Have questions about our products or need assistance with your order? Our customer service team is here to help.</p>
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            {volist name="$contact.site_phone" id="vo"}
+                            <p>{$vo}</p>
+                            {/volist}
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            {volist name="$contact.site_email" id="vo"}
+                            <p>{$vo}</p>
+                            {/volist}
+                        </div>
+                    </div>
+                    <div class="contact-method" data-qr="whatsapp">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            {volist name="$contact.site_whatsapp" id="vo"}
+                            <p>{$vo}</p>
+                            {/volist}
+                        </div>
+                    </div>
+                    <div class="contact-method element-display">
+                        <div class="contact-icon">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>TikTok</h4>
+                            <p>待定</p>
+                        </div>
+                    </div>
+                    <div class="contact-method has-qr" data-qr="instagram">
+                        <div class="contact-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Instagram</h4>
+                            <p>{$contact.site_instagram.instagram_name}</p>
+                        </div>
+                        <div class="qr-code" id="instagram-qr">
+                            <img loading="lazy" src="{$contact.site_instagram.instagram_image}" alt="Instagram QR Code">
+                        </div>
+                    </div>
+                    <div class="contact-method" data-qr="facebook">
+                        <div class="contact-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Facebook</h4>
+                            {volist name="$contact.site_facebook" id="vo"}
+                            {if condition="$vo == 'wwXIfr'"}
+                            <p><a href='https://www.facebook.com/share/14GYkWsPKzF/?mibextid=wwXIfr' target="_blank">{$vo}</a></p>
+                            {else /}
+                            <p>{$vo}</p>
+                            {/if}
+                            {/volist}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form element-display">
+                <h3>Send Us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name <span style="color: red;">*</span></label>
+                        <input type="text" id="name" maxlength="150" class="form-control" placeholder="Please enter your full name here">
+                        <div class="form-error" id="name-error">Please enter your full name</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address <span style="color: red;">*</span></label>
+                        <input type="email" id="email" maxlength="150" class="form-control" placeholder="Please enter your email address here">
+                        <div class="form-error" id="email-error">Please enter a valid email address</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span style="color: red;">*</span></label>
+                        <input type="tel" id="phone" maxlength="20" class="form-control" placeholder="Please enter your phone number here">
+                        <div class="form-error" id="phone-error">Please enter your phone number</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject <span style="color: red;">*</span></label>
+                        <input type="text" id="subject" maxlength="150" class="form-control" placeholder="Please enter your subject here">
+                        <div class="form-error" id="subject-error">Please enter a subject</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message <span style="color: red;">*</span></label>
+                        <textarea id="message" class="form-control" maxlength="250" placeholder="Please enter your Message here"></textarea>
+                        <div class="form-error" id="message-error">Please enter your message</div>
+                    </div>
+                    <button type="button" class="btn" id="submitBtn">Send Message</button>
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i> Thank you! Your message has been sent successfully.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mobile QR code overlay -->
+<div class="mobile-qr-overlay" id="mobileQrOverlay">
+    <div class="mobile-qr-container">
+        <img id="mobileQrImg" src="" alt="QR Code">
+        <button class="close-btn" id="closeQrBtn">Close</button>
+    </div>
+</div>
+
+<!-- footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <div class="logo" style="color: white; margin-bottom: 20px;">
+                    <div class="logo-icon">Ch</div>
+                    Chinsede
+                </div>
+                <p>Your journey to natural, radiant skin starts here. Discover the Pure Beauty difference today.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/14GYkWsPKzF/?mibextid=wwXIfr" class="social-icon" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" class="social-icon" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com" class="social-icon" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.whatsapp.com" class="social-icon" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="window.location.reload()">Home</a></li>
+                    <li class="element-display"><a href="#about">About Us</a></li>
+                    <li><a href="#advantages">Our Advantages</a></li>
+                    <li><a href="#products">Our Products</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Our Products</h3>
+                <ul class="footer-links">
+                    {volist name="product_category" id="vo"}
+                    <li><a href='{:url("product/index")}'>{$vo.category_name}</a></li>
+                    {/volist}
+                </ul>
+            </div>
+            <div class="footer-column element-display">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest updates and offers.</p>
+                <form style="margin-top: 20px;">
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Your Email Address" required>
+                    </div>
+                    <button type="submit" class="btn">Subscribe</button>
+                </form>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> {$site_phone}</li>
+                    <li><i class="fas fa-envelope"></i> {$site_email}</li>
+                    <li><i class="fab fa-whatsapp"></i> {$site_whatsapp}</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>{$site_copyright}</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/static/index/plugins/layui/layui.js"></script>
+<script src="/static/index/js/3.1.1/jquery.min.js"></script>
+
+<script>
+    // ===== 轮播逻辑 =====
+    (function() {
+        // 使用后端传递的全部 Banner 数据
+        var bannerData = {:json_encode($banner)};
+        // 如果数据为空，提供默认项
+        if (!bannerData || bannerData.length === 0) {
+            bannerData = [
+                { banner_title: "Default", banner_faith: "No banner available", image_url: "", url: "#" }
+            ];
+        }
+
+        var slider = document.getElementById('bannerSlider');
+        var dotsContainer = document.getElementById('bannerDots');
+        var prevBtn = document.getElementById('bannerPrev');
+        var nextBtn = document.getElementById('bannerNext');
+        var wrapper = document.getElementById('bannerWrapper');
+        var currentIndex = 0, total = bannerData.length, autoPlayTimer = null, interval = 5000;
+
+        function renderSlides() {
+            var html = '';
+            bannerData.forEach(function(item) {
+                html += `
+                    <div class="banner-slide" style="background-image: url('${item.image_url}');">
+                        <div class="banner-content">
+                            <div class="company-faith">${item.banner_title}</div>
+                            <h1>${item.banner_faith}</h1>
+                            <a href="${item.url}" class="btn">Explore Our Products</a>
+                        </div>
+                    </div>
+                `;
+            });
+            slider.innerHTML = html;
+            var dotHtml = '';
+            for (var i = 0; i < total; i++) {
+                dotHtml += `<button class="banner-dot ${i === 0 ? 'active' : ''}" data-index="${i}"></button>`;
+            }
+            dotsContainer.innerHTML = dotHtml;
+        }
+
+        function goTo(index) {
+            if (index < 0) index = total - 1;
+            if (index >= total) index = 0;
+            currentIndex = index;
+            slider.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+            var dots = dotsContainer.querySelectorAll('.banner-dot');
+            dots.forEach(function(dot, i) {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        function nextSlide() { goTo(currentIndex + 1); }
+        function prevSlide() { goTo(currentIndex - 1); }
+        function startAutoPlay() { if (autoPlayTimer) clearInterval(autoPlayTimer); autoPlayTimer = setInterval(nextSlide, interval); }
+        function stopAutoPlay() { if (autoPlayTimer) { clearInterval(autoPlayTimer); autoPlayTimer = null; } }
+
+        function initEvents() {
+            nextBtn.addEventListener('click', function(e) { e.stopPropagation(); stopAutoPlay(); nextSlide(); startAutoPlay(); });
+            prevBtn.addEventListener('click', function(e) { e.stopPropagation(); stopAutoPlay(); prevSlide(); startAutoPlay(); });
+            dotsContainer.addEventListener('click', function(e) {
+                var dot = e.target.closest('.banner-dot');
+                if (!dot) return;
+                var index = parseInt(dot.getAttribute('data-index'), 10);
+                if (!isNaN(index) && index !== currentIndex) { stopAutoPlay(); goTo(index); startAutoPlay(); }
+            });
+            wrapper.addEventListener('mouseenter', stopAutoPlay);
+            wrapper.addEventListener('mouseleave', startAutoPlay);
+        }
+
+        function init() {
+            renderSlides();
+            goTo(0);
+            initEvents();
+            startAutoPlay();
+            window.addEventListener('resize', function() {
+                slider.style.transition = 'none';
+                goTo(currentIndex);
+                requestAnimationFrame(function() {
+                    requestAnimationFrame(function() {
+                        slider.style.transition = 'transform 0.6s ease-in-out';
+                    });
+                });
+            });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+    })();
+
+    // ===== 原有其他脚本（菜单、产品视频、表单、QR码等） =====
+    $(document).ready(function() {
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        $('.contact-method.has-qr').each(function() {
+            const $this = $(this);
+            const $qrCode = $this.find('.qr-code');
+            if (isTouchDevice) {
+                $this.on('click', function(e) {
+                    e.stopPropagation();
+                    if ($(window).width() > 768) {
+                        $('.qr-code').hide();
+                        $qrCode.toggle();
+                    } else {
+                        $('#mobileQrImg').attr('src', $qrCode.find('img').attr('src'));
+                        $('#mobileQrOverlay').show();
+                    }
+                });
+            } else {
+                $this.hover(
+                    function() { $qrCode.stop(true, true).fadeIn(300); },
+                    function() { $qrCode.stop(true, true).fadeOut(300); }
+                );
+            }
+        });
+        $('#closeQrBtn, #mobileQrOverlay').on('click', function(e) {
+            if (e.target === this) $('#mobileQrOverlay').hide();
+        });
+        if (!isTouchDevice) {
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('.contact-method.has-qr').length) {
+                    $('.qr-code').fadeOut(300);
+                }
+            });
+        }
+    });
+
+    // 产品视频控制
+    document.querySelectorAll('.product-card').forEach(card => {
+        const video = card.querySelector('.product-video');
+        const playBtn = card.querySelector('.play-btn');
+        const playOverlay = card.querySelector('.play-overlay');
+        const playPauseBtn = card.querySelector('.play-pause-btn');
+        const muteBtn = card.querySelector('.mute-btn');
+        playBtn.addEventListener('click', function() {
+            video.play();
+            playOverlay.classList.add('hidden');
+            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        });
+        playPauseBtn.addEventListener('click', function() {
+            if (video.paused) {
+                video.play();
+                playOverlay.classList.add('hidden');
+                this.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                video.pause();
+                this.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        });
+        muteBtn.addEventListener('click', function() {
+            video.muted = !video.muted;
+            this.innerHTML = video.muted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+        });
+        video.addEventListener('ended', function() {
+            playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+        });
+        if ('ontouchstart' in window) {
+            card.addEventListener('touchstart', function(e) {
+                if (e.target.closest('.video-control-bar')) return;
+                if (video.paused) {
+                    video.play();
+                    playOverlay.classList.add('hidden');
+                    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    video.pause();
+                    playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            });
+        }
+    });
+
+    // 菜单切换
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const video = document.getElementById('backgroundVideo');
+    const playBtn = document.getElementById('playBtn');
+    const muteBtn = document.getElementById('muteBtn');
+
+    menuToggle.addEventListener('click', function() {
+        navMenu.classList.toggle('active');
+        menuOverlay.classList.toggle('active');
+        this.classList.toggle('active');
+    });
+    menuOverlay.addEventListener('click', function() {
+        navMenu.classList.remove('active');
+        menuOverlay.classList.remove('active');
+        menuToggle.classList.remove('active');
+    });
+    document.querySelectorAll('#navMenu a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') {
+                navMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                menuToggle.classList.remove('active');
+                window.location.reload();
+                return;
+            }
+            navMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            menuToggle.classList.remove('active');
+            if (targetId.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(targetId);
+                if (target) {
+                    window.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+                }
+            }
+        });
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        if (anchor.closest('#navMenu')) return;
+        anchor.addEventListener('click', function(e) {
+            if (this.getAttribute('href') === '#') return;
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // 视频控制（视频Banner已隐藏，但保留功能）
+    if (playBtn && muteBtn && video) {
+        playBtn.addEventListener('click', function() {
+            if (video.paused) {
+                video.play();
+                this.innerHTML = '<i class="fas fa-pause"></i>';
+                this.setAttribute('title', 'Pause video');
+            } else {
+                video.pause();
+                this.innerHTML = '<i class="fas fa-play"></i>';
+                this.setAttribute('title', 'Play video');
+            }
+        });
+        muteBtn.addEventListener('click', function() {
+            video.muted = !video.muted;
+            this.innerHTML = video.muted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+            this.setAttribute('title', video.muted ? 'Unmute sound' : 'Mute sound');
+        });
+        video.addEventListener('ended', function() {
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            playBtn.setAttribute('title', 'Play video');
+        });
+    }
+
+    // 表单提交
+    layui.use(['element', 'form'], function() {
+        var element = layui.element;
+        var form = layui.form;
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            var errors = document.querySelectorAll('.form-error');
+            errors.forEach(function(error) { error.style.display = 'none'; });
+            var isValid = true;
+            var name = document.getElementById('name').value.trim();
+            if (name === '') { document.getElementById('name-error').style.display = 'block'; isValid = false; }
+            var email = document.getElementById('email').value.trim();
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === '') { document.getElementById('email-error').style.display = 'block'; isValid = false; } else if (!emailPattern.test(email)) { document.getElementById('email-error').textContent = 'Please enter a valid email address'; document.getElementById('email-error').style.display = 'block'; isValid = false; }
+            var phone = document.getElementById('phone').value.trim();
+            if (phone === '') { document.getElementById('phone-error').style.display = 'block'; isValid = false; }
+            var subject = document.getElementById('subject').value.trim();
+            if (subject === '') { document.getElementById('subject-error').style.display = 'block'; isValid = false; }
+            var message = document.getElementById('message').value.trim();
+            if (message === '') { document.getElementById('message-error').style.display = 'block'; isValid = false; }
+            if (isValid) {
+                document.getElementById('successMessage').style.display = 'block';
+                setTimeout(function() {
+                    document.getElementById('contactForm').reset();
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 3000);
+            }
+        });
+    });
+
+    function getBigIcon(current) {
+        var form = layui.form;
+        var layer = layui.layer;
+        var name = current.attr('alt');
+        var src = current.attr('src');
+        layer.photos({
+            photos: {
+                "title": name,
+                "start": 0,
+                "data": [ { "alt": name, "pid": 1, "src": src, } ],
+                anim: 5,
+            }
+        });
+    }
+</script>
+</body>
+</html>

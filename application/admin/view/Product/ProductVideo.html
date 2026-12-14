@@ -1,0 +1,153 @@
+{include file="Public/base" /}
+<style type="text/css">
+	.cover {
+		width: 50px;
+		height: 50px;
+		aspect-ratio: 1/1; /* 保持正方形 */
+		object-fit: cover; /* 图片填充容器 */
+		cursor: pointer;
+	}
+</style>
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <div class="layui-field-box">
+			<table class="layui-table" lay-even>
+				<thead>
+				<tr>
+					<th>产品型号</th>
+					<th>产品分类</th>
+					<th>产品名称</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr>
+					<td>{$detail.code}</td>
+					<td>{$detail.category_name}</td>
+					<td>{$detail.product_name}</td>
+				</tr>
+				</tbody>
+			</table>
+        	<span class="layui-btn layui-btn-sm api-add" data-product-id="{$product_id}" data-title="新增"><i class="layui-icon">&#xe608;</i> 新增</span>
+            <table class="layui-table" lay-even>
+                <thead>
+					<tr>
+						<th style="text-align:center;">
+							<input type="checkbox" onclick="$('input[name*=\'id\']').prop('checked', this.checked);">
+						</th>
+						<th>序号</th>
+						<th>标题</th>
+						<th>封面</th>
+						<th>视频</th>
+<!--						<th>状态</th>-->
+						<th>上传时间</th>
+						<th width="120">操作</th>
+					</tr>
+                </thead>
+                <tbody>
+					{volist name="list" id="vo"}
+						<tr>
+							<td class="text-center"><input type="checkbox" name="id[]" value="{$vo['video_id']}"> </td>
+							<td>{$vo['video_id']}</td>
+							<td>{$vo['title']}</td>
+							<td><img src="{$vo['cover']}" alt="{$vo['title']}" title="{$vo['title']}" onclick=getBigIcon("{$vo['title']}","{$vo['cover']}") class="cover"></td>
+							<td>
+								<img src="{$vo['cover']}" alt="{$vo['title']}" title="{$vo['title']}" onclick=getBigIcon("{$vo['title']}","{$vo['cover']}") class="cover">
+								<span style="cursor: pointer;" class="video-view" data-title="{$vo['title']}"
+									  data-cover="{$vo['cover']}"
+									  data-video="{$vo['video_url']}">查看</span>
+							</td>
+<!--							<td>{$vo['status']}</td>-->
+							<td>{$vo['create_time']}</td>
+							<td>
+								<span class="layui-btn layui-btn-sm edit" data-title="编辑" data-id="{$vo['video_id']}" data-url="{:url('ProductVideoEdit')}"><i class="layui-icon">&#xe642;</i></span>
+								<span class="layui-btn layui-btn-sm layui-btn-danger confirm" data-title="删除" data-id="{$vo['video_id']}" data-info="你确定删除吗？" data-url="{:url('ProductVideoDel')}"><i class="layui-icon">&#xe640;</i></span>
+							</td>
+						</tr>
+					{/volist}
+                </tbody>
+            </table>
+        </div>
+    </fieldset>
+</block>
+<block name="myscript">
+	<script>
+		$(document).on('click', '.video-view', function () {
+			var $this = $(this);
+			// 直接调用原来的 getBigVideo，传入 data-* 属性值
+			getBigVideo(
+					$this.data('title'),
+					$this.data('cover'),
+					$this.data('video')
+			);
+		});
+		/**
+		 * @action 查看原视频
+		 * @param string name 名称
+		 * @param string cover 封面
+		 * @param string video_url 视频地址
+		 */
+		function getBigVideo(title, cover, video_url) {
+			var layer = layui.layer;
+			layer.open({
+				type: 1,
+				title: title,
+				shadeClose: true,
+				shade: 0.8,
+				area: ['80%', '80%'],
+				content: '<video controls style="width:100%;height:100%;" poster="'+cover+'">' +
+						'<source src="'+video_url+'" type="video/mp4">' +
+						'您的浏览器不支持HTML5视频标签。</video>'
+			});
+		}
+
+		layui.use(['layer', 'form'], function() {
+			$(document).on('click', '.api-add', function () {	
+				var ownObj = $(this);
+                layer.open({
+                    type: 2,
+					title: ownObj.attr('data-title'),
+                    area: ['80%', '80%'],
+                    maxmin: true,
+                    content: '{:url("ProductVideoAdd")}?product_id='+ownObj.attr('data-product-id')
+                });
+            });
+			
+            $(document).on('click', '.edit', function () {
+                var ownObj = $(this);
+                layer.open({
+                    type: 2,
+					title: ownObj.attr('data-title'),
+                    area: ['80%', '80%'],
+                    maxmin: true,
+                    content: ownObj.attr('data-url')+'?video_id='+ownObj.attr('data-id')
+                });
+            });	
+			
+            $(document).on('click', '.confirm', function () {
+                var ownObj = $(this);
+                layer.confirm(ownObj.attr('data-info'), {
+					title: ownObj.attr('data-title'),
+                    btn: ['确定','取消'] //按钮
+                }, function(){
+                    $.ajax({
+                        type: "POST",
+                        url: ownObj.attr('data-url'),
+                        data: {video_id:ownObj.attr('data-id')},
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                location.reload();
+                            }else{
+                                layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#393D49'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                });
+            });
+
+		})	
+	</script>
+</block>

@@ -1,0 +1,477 @@
+{include file="Public/base" /}
+<style type="text/css">
+    .cover {
+        width: 193px;
+        height: 193px;
+        aspect-ratio: 1/1; /* 保持正方形 */
+        object-fit: cover; /* 图片填充容器 */
+        cursor: pointer;
+    }
+
+    /* 传统浮动布局方案 */
+    #upload_list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        overflow: hidden; /* 清除浮动 */
+    }
+
+    #upload_list li {
+        position: relative;
+        float: left; /* 左浮动 */
+        margin-right: 10px; /* 右边距 */
+        margin-bottom: 10px; /* 下边距 */
+        height: 220px;
+    }
+
+    #upload_list img {
+        width: 100%;
+        height: 193px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .my-icons {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        background: rgba(0,0,0,0.5);
+        color: #000000;
+        padding: 2px 8px;
+        border-radius: 3px;
+        cursor: pointer;
+        font-size: 12px;
+    }
+</style>
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <legend>产品规格 - {$detail['specs_id']?'编辑':'新增'}</legend>
+        <div class="layui-field-box">
+            <form class="layui-form" action="">
+                {notempty name='detail'}
+                    <input type="hidden" name="specs_id" value="{$detail['specs_id']}">
+                {/notempty}
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 规格编码</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="code" maxlength="20" value="{$detail['code']?$detail['code']:$code}" placeholder="请输入规格编码" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 规格名称</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="specs_name" maxlength="255" required value="{$detail['specs_name']?$detail['specs_name']:''}" lay-verify="required" placeholder="请输入规格名称" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 售价(美元)</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="sale_amount" maxlength="18" required value="{$detail['sale_amount']?$detail['sale_amount']:''}" lay-verify="required" placeholder="请输入售价，$" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 所属产品</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <select id="product_id" name="product_id" lay-search="{caseSensitive:true, fuzzy: true}">
+                            <option value="">请选择</option>
+                            {volist name="product_info" id="vo" key="key"}
+                            <option value="{$vo.product_id}" {if condition="isset($detail) && $detail['product_id'] == $vo.product_id"}selected{/if}>{$vo.product_name}</option>
+                            {/volist}
+                        </select>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 规格封面</label>
+                    <div class="layui-input-inline" style="width: 150px">
+                        <button type="button" class="layui-btn" id="file">
+                            <i class="layui-icon layui-icon-upload"></i> 封面上传
+                        </button>
+                        <div style="width: 132px;">
+                            <div class="layui-upload-list">
+                                <input type="hidden" id="pic" name="image_url" value="{notempty name='detail'}{$detail['image_url']}{/notempty}">
+                                <img class="layui-upload-img" src="{$detail['image_url'] ? $detail['image_url'] : ''}" id="show" style="width: 100%; height: 92px;object-fit: cover;">
+                                <div id="ID-upload-demo-text"></div>
+                            </div>
+                            <div class="layui-progress layui-progress-big" lay-showPercent="yes" lay-filter="filter-demo">
+                                <div class="layui-progress-bar" lay-percent=""></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layui-input-inline" style="width: 400px">
+                        <span style="color:red">
+                            规格封面格式为jpg或png或gif。
+                        </span>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 规格视频</label>
+                    <div class="layui-input-inline" style="width: 150px">
+                        <button type="button" class="layui-btn" id="file2" lay-options="{accept: 'video'}">
+                            <i class="layui-icon layui-icon-upload"></i> 视频上传
+                        </button>
+                        <div style="width: 132px;">
+                            <div class="layui-upload-list">
+                                <input type="hidden" id="pic2" name="video_url" value="{notempty name='detail'}{$detail['video_url']}{/notempty}">
+                                <video controls id="videoPlayer" poster="{notempty name='detail'}{$detail['image_url'] ? $detail['image_url'] : ''}{/notempty}" style="width: 100%; height: 92px;">
+                                    <source id="videoSource" src="{notempty name='detail'}{$detail['video_url'] ? $detail['video_url'] : ''}{/notempty}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <div id="ID-upload-demo-text2"></div>
+                            </div>
+                            <div class="layui-progress layui-progress-big" lay-showPercent="yes" lay-filter="filter-demo2">
+                                <div class="layui-progress-bar" lay-percent=""></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layui-input-inline" style="width: 400px">
+                        <span style="color:red">
+                            规格视频格式为mp4。
+                        </span>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 细节图</label>
+                    <div class="layui-input-inline" style="width: 150px">
+                        <button type="button" class="layui-btn" id="file3">
+                            <i class="layui-icon layui-icon-upload"></i> 图片上传
+                        </button>
+                        <div style="width: 1200px;">
+                            <div class="layui-upload-list">
+                                <ul id="upload_list">
+                                    {notempty name="detail['specs_detail_image']"}
+                                    {foreach name="detail['specs_detail_image']" item="vo"}
+                                    <li>
+                                        <img src="{$vo}" class="cover">
+                                        <span class="my-icons">删除</span>
+                                        <input type="hidden" name="specs_detail_image[{$key}]" value="{$vo}" />
+                                    </li>
+                                    {/foreach}
+                                    {else /}
+
+                                    {/notempty}
+                                </ul>
+                                <div id="ID-upload-demo-text3"></div>
+                            </div>
+                            <div class="layui-progress layui-progress-big" lay-showPercent="no" lay-filter="filter-demo3">
+                                <div class="layui-progress-bar3" lay-percent=""></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layui-input-inline" style="width: 400px">
+                        <span style="color:red">
+                            建议尺寸:（193*193），规格封面格式为jpg或png或gif。
+                        </span>
+                    </div>
+                </div>
+                <div class="layui-form-item layui-form-text">
+                    <label class="layui-form-label"><span style="color:red">*</span>参数</label>
+                    <div class="layui-input-block">
+                        <script id="container" name="paramters" type="text/plain">
+                            {$detail['paramters'] ? $detail['paramters'] : ''}
+                        </script>
+                    </div>
+                </div>
+                <div class="layui-form-item layui-form-text">
+                    <label class="layui-form-label"><span style="color:red">*</span>规格详情</label>
+                    <div class="layui-input-block">
+                        <script id="container2" name="specs_detail" type="text/plain">
+                            {$detail['specs_detail'] ? $detail['specs_detail'] : ''}
+                        </script>
+                    </div>
+                </div>
+                <div class="layui-form-item layui-form-text">
+                    <label class="layui-form-label">排序</label>
+                    <div class="layui-input-block">
+                        <input type="number" min="0" step="1" lay-affix="number" name="sort" maxlength="11" value="{$detail['sort']?$detail['sort']:''}" placeholder="请输入正整数，越大排名越靠后" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="admin-form">立即提交</button>
+                        <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </fieldset>
+</block>
+<block name="myScript">
+    <script>
+        var ue = UE.getEditor('container');
+        ue.ready(function() {
+            ue.setHeight(300);
+        });
+        var ue2 = UE.getEditor('container2');
+        ue2.ready(function() {
+            ue2.setHeight(300);
+        });
+    	//image_url
+        var host = window.location.host;
+        var imageObj = $("#pic");
+        var image_path = '{$detail["image_url"] ? $detail["image_url"] : ""}';
+        if (image_path != ''){
+			$("#show").html("<img src='{$detail[\"image_url\"] ? $detail[\"image_url\"] : \"\"}' style='width: 100%; height: 92px;object-fit: cover;' />");
+        }
+		$("#pic").val(image_path);
+        layui.use('upload', function(){
+            var upload = layui.upload;
+            var layer = layui.layer;
+            var element = layui.element;
+            var $ = layui.$;
+            // 单图片上传
+            var uploadInst = upload.render({
+                elem: '#file',
+                url: '{:url("upload/image")}', // 实际使用时改成您自己的上传接口即可。
+                ext: 'jpg|png|jpeg',
+                accept: 'images',
+                before: function(obj){
+                    // 预读本地文件示例，不支持ie8
+                    obj.preview(function(index, file, result){
+                        $('#show').attr('src', result); // 图片链接（base64）
+                    });
+
+                    element.progress('filter-demo', '0%'); // 进度条复位
+                    layer.msg('封面上传中', {icon: 16, time: 0});
+                },
+                done: function(res){
+                    // 若上传失败
+                    if(res.type == 0){
+                        return layer.msg('上传失败');
+                    }
+                    // 上传成功的一些操作
+                    else {
+                        console.log(res); //上传成功返回值，必须为json格式
+                        $("#show").html("<img src='http://"+host+"/"+res.image_path+"' style='width: 100%; height: 92px;object-fit: cover;' />");
+                        $("#pic").val(res.image_path);
+
+                        // 同步更新video元素的poster属性
+                        $("#videoPlayer").attr("poster", res.image_path);
+                    }
+                    // …
+                    $('#ID-upload-demo-text').html(''); // 置空上传失败的状态
+                },
+                error: function(){
+                    // 演示失败状态，并实现重传
+                    var demoText = $('#ID-upload-demo-text');
+                    demoText.html('<span style="color: #FF5722;">上传失败</span> <a class="layui-btn layui-btn-xs demo-reload">重试</a>');
+                    demoText.find('.demo-reload').on('click', function(){
+                        uploadInst.upload();
+                    });
+                },
+                // 进度条
+                progress: function(n, elem, e){
+                    element.progress('filter-demo', n + '%'); // 可配合 layui 进度条元素使用
+                    if(n == 100){
+                        layer.msg('上传完毕', {icon: 1});
+                    }
+                }
+            });
+        })
+
+        //video
+        var host = window.location.host;
+        var imageObj = $("#pic2");
+        var image_path = '{$detail["video_url"] ? $detail["video_url"] : ""}';
+        if (image_path != ''){
+            $("#videoSource").attr("src", image_path);
+        }
+        $("#pic2").val(image_path);
+        layui.use('upload', function(){
+            var upload = layui.upload;
+            var layer = layui.layer;
+            var element = layui.element;
+            var $ = layui.$;
+            // 视频上传
+            var uploadInst = upload.render({
+                elem: '#file2',
+                url: '{:url("upload/video")}', // 实际使用时改成您自己的上传接口即可。
+                ext: 'mp4',
+                accept: 'video',
+                before: function(obj){
+                    // 预读本地文件示例，不支持ie8
+                    obj.preview(function(index, file, result){
+                        $('#videoSource').attr('src', result); // 视频链接（base64）
+                    });
+
+                    element.progress('filter-demo2', '0%'); // 进度条复位
+                    layer.msg('视频上传中', {icon: 16, time: 0});
+                },
+                done: function(res){
+                    // 若上传失败
+                    if(res.type == 0){
+                        return layer.msg('上传失败');
+                    }
+                    // 上传成功的一些操作
+                    else {
+                        console.log(res); //上传成功返回值，必须为json格式
+                        $("#pic2").val(res.video_path);
+                        // 更新video元素的source的src值
+                        $("#videoSource").attr("src", res.video_path);
+                    }
+                    // …
+                    $('#ID-upload-demo-text2').html(''); // 置空上传失败的状态
+                },
+                error: function(){
+                    // 演示失败状态，并实现重传
+                    var demoText = $('#ID-upload-demo-text2');
+                    demoText.html('<span style="color: #FF5722;">上传失败</span> <a class="layui-btn layui-btn-xs demo-reload">重试</a>');
+                    demoText.find('.demo-reload').on('click', function(){
+                        uploadInst.upload();
+                    });
+                },
+                // 进度条
+                progress: function(n, elem, e){
+                    element.progress('filter-demo2', n + '%'); // 可配合 layui 进度条元素使用
+                    if(n == 100){
+                        layer.msg('上传完毕', {icon: 1});
+                    }
+                }
+            });
+        })
+    </script>
+    <script>
+        // 白底图上传
+        layui.use('upload', function(){
+            var upload = layui.upload;
+            var layer = layui.layer;
+            var element = layui.element;
+            var $ = layui.$;
+            // 单图片上传
+            var uploadInst = upload.render({
+                elem: '#file3',
+                url: '{:url("upload/image")}', // 实际使用时改成您自己的上传接口即可。
+                ext: 'jpg|png|jpeg',
+                accept: 'images',
+                before: function(obj){
+                    // 预读本地文件示例，不支持ie8
+                    obj.preview(function(index, file, result){
+                        // $('#show').attr('src', result); // 图片链接（base64）
+                    });
+
+                    element.progress('filter-demo3', '0%'); // 进度条复位
+                    layer.msg('图片上传中', {icon: 16, time: 0});
+                },
+                done: function(res){
+                    // 若上传失败
+                    if(res.type == 0){
+                        return layer.msg('上传失败');
+                    }
+                    // 上传成功的一些操作
+                    else {
+                        console.log(res); //上传成功返回值，必须为json格式
+                        if ($("#upload_list li").length <= 23) {
+                            var myDate = new Date();
+                            var index = myDate.getTime();
+                            var html = '<img src="http://'+host+res.image_path+'" style="width: 100%; height: 193px; object-fit: cover">';
+                            html += '<span class="my-icons">删除</span>';
+                            html += '<input type="hidden" name="specs_detail_image['+index+']" value="'+res.image_path+'" />';
+                            $("<li>" + html +"</li>").appendTo("#upload_list");
+                        } else {
+                            layer.msg('产品白底图最多只能上传24张', {
+                                icon: 5,
+                                shade: [0.6, '#393D49'],
+                                time:1500
+                            })
+                        }
+                    }
+                    // …
+                    $('#ID-upload-demo-text3').html(''); // 置空上传失败的状态
+                },
+                error: function(){
+                    // 演示失败状态，并实现重传
+                    var demoText = $('#ID-upload-demo-text3');
+                    demoText.html('<span style="color: #FF5722;">上传失败</span> <a class="layui-btn layui-btn-xs demo-reload3">重试</a>');
+                    demoText.find('.demo-reload3').on('click', function(){
+                        uploadInst.upload();
+                    });
+                },
+                // 进度条
+                progress: function(n, elem, e){
+                    element.progress('filter-demo3', n + '%'); // 可配合 layui 进度条元素使用
+                    if(n == 100){
+                        layer.msg('上传完毕', {icon: 1});
+                    }
+                }
+            });
+        })
+
+        $(document).on('click', '.my-icons', function () {
+            var ownObj = $(this);
+            ownObj.parent().remove();
+        })
+    </script>
+    {if condition="isset($detail['specs_id'])"}
+        <script>
+            layui.use('form',function(){
+                var form = layui.form;
+                form.on('submit(admin-form)', function(data){
+                    var data = data.field;
+                    data.image_url = $('#pic').val();
+                    if(data.image_url == ''){
+                        parent.layer.msg('请上传图片', {
+                            icon: 5,
+                            shade: [0.6, '#393D49'],
+                            time:1500
+                        });
+                        return false;
+                    }
+                    $.ajax({
+                        type: "POST",
+                        url: "{:url('edit')}",
+                        data: data,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#393D49'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+        {else}
+        <script>
+            layui.use('form', function(){
+                var form = layui.form;
+                form.on('submit(admin-form)', function(data){
+                    var data = data.field;
+                    data.image_url = $('#pic').val();
+                    if(data.image_url == ''){
+                        parent.layer.msg('请上传图片', {
+                            icon: 5,
+                            shade: [0.6, '#393D49'],
+                            time:1500
+                        });
+                        return false;
+                    }
+                    $.ajax({
+                        type: "POST",
+                        url: "{:url('add')}",
+                        data: data,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#393D49'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+    {/if}
+</block>

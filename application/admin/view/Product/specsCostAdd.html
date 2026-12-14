@@ -1,0 +1,171 @@
+{include file="Public/base" /}
+<style type="text/css">
+    .element-display {
+        display: none;
+    }
+</style>
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <legend>规格价格 - {$detail['specs_id']?'编辑':'新增'}</legend>
+        <div class="layui-field-box">
+            <form class="layui-form" action="">
+                {notempty name='detail'}
+                    <input type="hidden" name="cost_id" value="{$detail['cost_id']}">
+                {/notempty}
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 国家</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="country" maxlength="50" required value="{$detail['country'] ? $detail['country'] : ''}" lay-verify="required" placeholder="请输入国家" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 币种</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="currency" maxlength="50" required value="{$detail['currency'] ? $detail['currency'] : ''}" lay-verify="required" placeholder="请输入币种" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 进货价</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="purchase_price_renminbi" maxlength="13" value="{$detail['purchase_price_renminbi'] ? $detail['purchase_price_renminbi'] : ''}" placeholder="请输入进货价（人民币）" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item {$is_arriagefree_visibity}">
+                    <label class="layui-form-label"><span style="color:red">*</span> 空运（￥）</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="air_freight_renminbi" maxlength="13" {if $is_arriagefree_visibity eq 'element-display'}required lay-verify="required"{/if} value="{$detail['air_freight_renminbi'] ? $detail['air_freight_renminbi'] : ''}" placeholder="请输入空运（人民币）" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item {$is_arriagefree_visibity}">
+                    <label class="layui-form-label"><span style="color:red">*</span> 海运（￥）</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="ocean_freight_renminbi" maxlength="13" {if $is_arriagefree_visibity eq 'element-display'}required lay-verify="required"{/if} value="{$detail['ocean_freight_renminbi'] ? $detail['ocean_freight_renminbi'] : ''}" placeholder="请输入海运（人民币）" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item {$is_arriagefree_visibity}">
+                    <label class="layui-form-label"><span style="color:red">*</span> 快递（￥）</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="express_renminbi" maxlength="13" {if $is_arriagefree_visibity eq 'element-display'}required lay-verify="required"{/if} value="{$detail['express_renminbi'] ? $detail['express_renminbi'] : ''}"  placeholder="请输入快递（人民币）" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 最低销售价</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="minimum_selling_usd" maxlength="13" required value="{$detail['minimum_selling_usd'] ? $detail['minimum_selling_usd'] : ''}" lay-verify="required" placeholder="请输入最低销售价" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 销售价</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="selling_usd" maxlength="13" required value="{$detail['selling_usd'] ? $detail['selling_usd'] : ''}" lay-verify="required" placeholder="请输入销售价" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 销售折扣价</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="sales_discount_price_usd" maxlength="13" required value="{$detail['sales_discount_price_usd'] ? $detail['sales_discount_price_usd'] : ''}" lay-verify="required" placeholder="请输入销售折扣价" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item {$is_arriagefree_visibity}">
+                    <label class="layui-form-label"><span style="color:red">*</span> 空运</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="air_freight_usd" maxlength="13" {if $is_arriagefree_visibity eq 'element-display'}required lay-verify="required"{/if} value="{$detail['air_freight_usd'] ? $detail['air_freight_usd'] : ''}" placeholder="请输入空运" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item {$is_arriagefree_visibity}">
+                    <label class="layui-form-label"><span style="color:red">*</span> 海运</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="ocean_freight_usd" maxlength="13" {if $is_arriagefree_visibity eq 'element-display'}required lay-verify="required"{/if} value="{$detail['ocean_freight_usd'] ? $detail['ocean_freight_usd'] : ''}" placeholder="请输入海运" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item {$is_arriagefree_visibity}">
+                    <label class="layui-form-label"><span style="color:red">*</span> 快递</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <input type="text" name="express_usd" maxlength="13" {if $is_arriagefree_visibity eq 'element-display'}required lay-verify="required"{/if} value="{$detail['express_usd'] ? $detail['express_usd'] : ''}" placeholder="请输入快递" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <input type="hidden" name="specs_id" value="{$specs_id}">
+                        <button class="layui-btn" lay-submit lay-filter="admin-form">立即提交</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </fieldset>
+</block>
+<block name="myScript">
+    {if condition="isset($detail['cost_id'])"}
+        <script>
+            layui.use('form',function(){
+                var form = layui.form;
+                form.on('submit(admin-form)', function(data){
+                    var data = data.field;
+                    data.image_url = $('#pic').val();
+                    if(data.image_url == ''){
+                        parent.layer.msg('请上传图片', {
+                            icon: 5,
+                            shade: [0.6, '#393D49'],
+                            time:1500
+                        });
+                        return false;
+                    }
+                    $.ajax({
+                        type: "POST",
+                        url: "{:url('specsCostEdit')}",
+                        data: data,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#393D49'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+        {else}
+        <script>
+            layui.use('form', function(){
+                var form = layui.form;
+                form.on('submit(admin-form)', function(data){
+                    var data = data.field;
+                    data.image_url = $('#pic').val();
+                    if(data.image_url == ''){
+                        parent.layer.msg('请上传图片', {
+                            icon: 5,
+                            shade: [0.6, '#393D49'],
+                            time:1500
+                        });
+                        return false;
+                    }
+                    $.ajax({
+                        type: "POST",
+                        url: "{:url('specsCostAdd')}",
+                        data: data,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#393D49'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+    {/if}
+</block>

@@ -1,0 +1,136 @@
+{include file="Public/base" /}
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <legend>角色管理 - {$detail['group_id']?'编辑':'新增'}角色</legend>
+        <div class="layui-field-box">
+            <form class="layui-form" action="">
+                {notempty name="detail"}
+                <input type="hidden" name="group_id" value="{$detail['group_id']}">
+                {/notempty}
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 角色名称</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="name" maxlength="50" required value="{$detail['name']?$detail['name']:''}" lay-verify="required" placeholder="请输入权限组名称" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">角色描述</label>
+                    <div class="layui-input-block">
+                        <textarea name="description" placeholder="请输入权限组描述" maxlength="50" class="layui-textarea">{$detail['description']?$detail['description']:''}</textarea>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">角色权限</label>
+                    <div class="layui-input-block">
+                        {volist name="list" id="vo"}
+                            <div class="layui-form-item">
+                                <input lay-skin="primary" type="checkbox" data-id="{$vo['menu_id']}" lay-filter="admin-check" name="rule[{$vo['menu_id']}]" value="{$vo['url']}" title="{$vo['name']}" {if condition="isset($hasRule) && in_array($vo['url'],$hasRule)"}checked{/if}>
+                            </div>
+                            {if condition="isset($vo['_child'])"}
+                                <div class="layui-form-item">
+                                    <div style="margin-left: 50px;">
+                                        {volist name="vo['_child']" id="child"}
+                                            <input lay-skin="primary" type="checkbox" lay-filter="admin-check" data-id="{$child['menu_id']}" fid="{$vo['menu_id']}" name="rule[{$child['menu_id']}]" value="{$child['url']}" title="{$child['name']}" {if condition="isset($hasRule) && in_array($child['url'],$hasRule)"}checked{/if}>
+                                            {if condition="isset($child['_child'])"}
+                                                <div style="margin-left: 50px;">
+                                                    {volist name="child['_child']" id="_child"}
+                                                        <input lay-skin="primary" type="checkbox" pid="{$vo['menu_id']}" data-id="{$_child['menu_id']}" fid="{$child['menu_id']}" name="rule[{$_child['menu_id']}]" value="{$_child['url']}" title="{$_child['name']}" {if condition="isset($hasRule) && in_array($_child['url'],$hasRule)"}checked{/if}>
+                                                    {/volist}
+                                                </div>
+                                            {/if}
+                                        {/volist}
+                                    </div>
+                                </div>
+                            {/if}
+                        {/volist}
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="admin-form">立即提交</button>
+                        <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </fieldset>
+</block>
+<block name="myScript">
+    {if condition="isset($detail['group_id'])"}
+        <script>
+            layui.use('form', function(){
+                var form = layui.form;
+                form.on('checkbox(admin-check)', function(data){
+                    var dataId = $(this).attr('data-id');
+                    var $el = data.elem;
+                    if( $el.checked ){
+                        $('input[fid="'+dataId+'"]').prop('checked','checked');
+                        $('input[pid="'+dataId+'"]').prop('checked','checked');
+                    }else{
+                        $('input[fid="'+dataId+'"]').prop('checked', false);
+                        $('input[pid="'+dataId+'"]').prop('checked', false);
+                    }
+                    form.render();
+                });
+                form.on('submit(admin-form)', function(data){
+                    $.ajax({
+                        type: "POST",
+                        url: '/role/edit',
+                        data: data.field,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#393D49'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+        {else}
+        <script>
+            layui.use('form', function(){
+                var form = layui.form;
+                form.on('checkbox(admin-check)', function(data){
+                    var dataId = $(this).attr('data-id');
+                    var $el = data.elem;
+                    if( $el.checked ){
+                        $('input[fid="'+dataId+'"]').prop('checked','checked');
+                        $('input[pid="'+dataId+'"]').prop('checked','checked');
+                    }else{
+                        $('input[fid="'+dataId+'"]').prop('checked', false);
+                        $('input[pid="'+dataId+'"]').prop('checked', false);
+                    }
+                    form.render();
+                });
+                form.on('submit(admin-form)', function(data){
+                    $.ajax({
+                        type: "POST",
+                        url: '/role/add',
+                        data: data.field,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#393D49'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+    {/if}
+</block>

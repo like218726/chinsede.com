@@ -1,0 +1,216 @@
+{include file="Public/base" /}
+<style>
+    .site_desc{
+        padding-left: 10px;
+        border: 1px solid #e6e6e6;
+    }
+</style>
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <legend>系统配置 - 网站设置</legend>
+        <div class="layui-field-box">
+            <form class="layui-form" action="" enctype="multipart/form-data">
+
+                <input type="hidden" name="config_id" value="{$config['config_id']}">
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 网站名称</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="site_name" required value="{$config['site_name'] ? $config['site_name']: ''}" lay-verify="required" placeholder="网站名称" class="layui-input">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 网站地址</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="site_url" required value="{$config['site_url'] ? $config['site_url']: ''}" lay-verify="required|url" placeholder="网站地址" class="layui-input">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 网站标题</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="site_title" required value="{$config['site_title'] ? $config['site_title']: ''}" lay-verify="required" placeholder="网站标题" class="layui-input">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 网站关键字</label>
+                    <div class="layui-input-block">
+                         <input type="text" name="site_key" required value="{$config['site_key'] ? $config['site_key']: ''}" lay-verify="required" placeholder="网站关键字" class="layui-input">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 网站描述</label>
+                    <div class="layui-input-block">
+                        <textarea class="layui-textarea" name="site_desc" required value="{$config['site_desc'] ? $config['site_desc'] : ''}" lay-verify="required" placeholder="网站描述" >{$config['site_desc'] ? $config['site_desc'] : ''}</textarea>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 网站版权</label>
+                    <div class="layui-input-block">
+                        <textarea class="layui-textarea" name="site_copyright" required value="{$config['site_copyright'] ? $config['site_copyright'] : ''}" lay-verify="required" placeholder="网站版权" >{$config['site_copyright'] ? $config['site_copyright'] : ''}</textarea>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 电话</label>
+                    <div class="layui-input-block">
+                        <textarea class="layui-textarea" name="site_phone" required value="{$config['site_phone'] ? $config['site_phone'] : ''}" lay-verify="required" placeholder="电话" >{$config['site_phone'] ? $config['site_phone'] : ''}</textarea>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 邮箱</label>
+                    <div class="layui-input-block">
+                        <textarea class="layui-textarea" name="site_email" required value="{$config['site_email'] ? $config['site_email'] : ''}" lay-verify="required" placeholder="邮箱" >{$config['site_email'] ? $config['site_email'] : ''}</textarea>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> WhatsApp</label>
+                    <div class="layui-input-block">
+                        <textarea class="layui-textarea" name="site_whatsapp" required value="{$config['site_whatsapp'] ? $config['site_whatsapp'] : ''}" lay-verify="required" placeholder="WahtsApp" >{$config['site_whatsapp'] ? $config['site_whatsapp'] : ''}</textarea>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> Instagram</label>
+                    <div class="layui-input-block">
+                        <textarea class="layui-textarea" name="site_instagram" required value="{$config['site_instagram'] ? $config['site_instagram'] : ''}" lay-verify="required" placeholder="Instagram" >{$config['site_instagram'] ? $config['site_instagram'] : ''}</textarea>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> facebook</label>
+                    <div class="layui-input-block">
+                        <textarea class="layui-textarea" name="site_facebook" required value="{$config['site_facebook'] ? $config['site_facebook'] : ''}" lay-verify="required" placeholder="facebook" >{$config['site_facebook'] ? $config['site_facebook'] : ''}</textarea>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 网站ICON</label>
+                    <div class="layui-input-inline" style="width: 150px">
+                        <button type="button" class="layui-btn" id="file">
+                            <i class="layui-icon layui-icon-upload"></i> ICON上传
+                        </button>
+                        <div style="width: 132px;">
+                            <div class="layui-upload-list">
+                                <input type="hidden" id="pic" name="site_icon" value="{notempty name='config'}{$config['site_icon']}{/notempty}">
+                                <img class="layui-upload-img" src="{$config['site_icon'] ? $config['site_icon'] : ''}" id="show" style="width: 100%; height: 92px;object-fit: cover;">
+                                <div id="ID-upload-demo-text"></div>
+                            </div>
+                            <div class="layui-progress layui-progress-big" lay-showPercent="yes" lay-filter="filter-demo">
+                                <div class="layui-progress-bar" lay-percent=""></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layui-input-inline" style="width: 400px">
+                        <span style="color:red">
+                            规格封面格式为ico。
+                        </span>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="admin-form">立即提交</button>
+                        <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </fieldset>
+</block>
+<block name="myScript">
+    <script>
+        //banner
+        var host = window.location.host;
+        var imageObj = $("#pic");
+        var image_path = '{$config["site_icon"] ? $config["site_icon"] : ""}';
+        if (image_path != ''){
+            $("#show").html("<img src='{$config[\"site_icon\"] ? $config[\"site_icon\"] : \"\"}' style='width: 100%; height: 92px;object-fit: cover;' />");
+        }
+        $("#pic").val(image_path);
+        layui.use('upload', function(){
+            var upload = layui.upload;
+            var layer = layui.layer;
+            var element = layui.element;
+            var $ = layui.$;
+            // 单图片上传
+            var uploadInst = upload.render({
+                elem: '#file',
+                url: '{:url("upload/file")}', // 实际使用时改成您自己的上传接口即可。
+                ext: 'ico',
+                accept: 'file',
+                before: function(obj){
+                    // 预读本地文件示例，不支持ie8
+                    obj.preview(function(index, file, result){
+                        $('#show').attr('src', result); // 图片链接（base64）
+                    });
+
+                    element.progress('filter-demo', '0%'); // 进度条复位
+                    layer.msg('封面上传中', {icon: 16, time: 0});
+                },
+                done: function(res){
+                    // 若上传失败
+                    if(res.type == 0){
+                        return layer.msg(res.msg);
+                    }
+                    // 上传成功的一些操作
+                    else {
+                        console.log(res); //上传成功返回值，必须为json格式
+                        $("#show").html("<img src='http://"+host+"/"+res.file_path+"' style='width: 100%; height: 92px;object-fit: cover;' />");
+                        $("#pic").val(res.file_path);
+                        console.log(res.file_path);
+                    }
+                    // …
+                    $('#ID-upload-demo-text').html(''); // 置空上传失败的状态
+                },
+                error: function(){
+                    // 演示失败状态，并实现重传
+                    var demoText = $('#ID-upload-demo-text');
+                    demoText.html('<span style="color: #FF5722;">上传失败</span> <a class="layui-btn layui-btn-xs demo-reload">重试</a>');
+                    demoText.find('.demo-reload').on('click', function(){
+                        uploadInst.upload();
+                    });
+                },
+                // 进度条
+                progress: function(n, elem, e){
+                    element.progress('filter-demo', n + '%'); // 可配合 layui 进度条元素使用
+                    if(n == 100){
+                        layer.msg('上传完毕', {icon: 1});
+                    }
+                }
+            });
+        })
+
+        layui.use('form', function(){ 
+            var form = layui.form;
+            form.on('submit(admin-form)', function(data){
+                $.ajax({
+                    type: "POST",
+                    url: '{:url("save")}',
+                    data: data.field,
+                    success: function(msg){
+                        if( msg.code == 1 ){
+							layer.alert(msg.msg, function(){
+								document.location.reload();
+							});
+                        }else{
+                            parent.layer.msg(msg.msg, {
+                                icon: 5,
+                                shade: [0.6, '#393D49'],
+                                time:1500
+                            });
+                        }
+                    }
+                });
+                return false;
+            });
+
+        });
+     </script>
+</block>

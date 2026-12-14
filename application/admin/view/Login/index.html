@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>{:config('APP_NAME')}管理后台</title>
+    <link rel="stylesheet" type="text/css" href="/static/admin/plugins/layui/css/layui.css" />
+    <style>
+        :root{
+            --main-color:#ff8888;
+            --second-color:#2575fc;
+            --gradient:linear-gradient(135deg,#ff8888 0%,#2575fc 100%);
+        }
+        *{ box-sizing:border-box; }
+        html,body{ height:100%; }
+
+        body.login-body{
+            margin:0;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:flex-start;
+            padding:28px 16px;
+            font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+            color:#333;
+            background:var(--gradient);
+            background-attachment:fixed;
+            position:relative;
+            overflow-x:hidden;
+        }
+
+        /* ===== 背景光斑装饰 ===== */
+        .bg-decor{
+            position:fixed;
+            border-radius:50%;
+            background:rgba(255,255,255,.10);
+            pointer-events:none;
+            z-index:0;
+        }
+        .bg-decor.d1{ width:420px;height:420px;top:-150px;left:-130px;animation:floatY 9s ease-in-out infinite; }
+        .bg-decor.d2{ width:320px;height:320px;bottom:-110px;right:-90px;background:rgba(255,255,255,.08);animation:floatY 11s ease-in-out infinite reverse; }
+        .bg-decor.d3{ width:180px;height:180px;top:16%;right:9%;background:rgba(255,255,255,.07);animation:floatY 13s ease-in-out infinite; }
+        .bg-decor.d4{ width:120px;height:120px;bottom:16%;left:7%;background:rgba(255,255,255,.07);animation:floatY 10s ease-in-out infinite reverse; }
+        @keyframes floatY{
+            0%,100%{ transform:translateY(0); }
+            50%{ transform:translateY(-20px); }
+        }
+
+        /* ===== 外层容器 ===== */
+        .login-wrap{
+            margin:auto;
+            width:100%;
+            max-width:400px;
+            position:relative;
+            z-index:2;
+        }
+
+        /* ===== 登录卡片 ===== */
+        .login-box{
+            position:relative;
+            width:100%;
+            background:#fff;
+            border-radius:20px;
+            padding:38px 32px 30px;
+            box-shadow:0 25px 60px rgba(0,0,0,.25), 0 2px 8px rgba(0,0,0,.06);
+            animation:cardIn .55s cubic-bezier(.22,.85,.35,1) both;
+            overflow:hidden;
+        }
+        @keyframes cardIn{
+            from{ opacity:0; transform:translateY(26px) scale(.97); }
+            to{ opacity:1; transform:translateY(0) scale(1); }
+        }
+        /* 顶部渐变装饰条 */
+        .login-box::before{
+            content:"";
+            position:absolute;
+            top:0; left:26px; right:26px;
+            height:4px;
+            border-radius:0 0 4px 4px;
+            background:var(--gradient);
+        }
+
+        /* ===== 品牌头部 ===== */
+        .login-header{
+            text-align:center;
+            margin-bottom:20px;
+        }
+        .logo-badge{
+            width:62px;
+            height:62px;
+            margin:0 auto 14px;
+            border-radius:50%;
+            background:var(--gradient);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#fff;
+            font-size:21px;
+            font-weight:bold;
+            letter-spacing:1px;
+            box-shadow:0 10px 22px rgba(255,136,136,.45);
+            user-select:none;
+        }
+
+        /* ===== 标题 + 版本号同行布局 ===== */
+        .title-row{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:8px; /* 标题与版本号之间的间距 */
+            margin-bottom:6px; /* 与下方副标题的间距 */
+            flex-wrap:wrap; /* 窄屏自动换行 */
+        }
+        .login-title{
+            margin:0;
+            font-size:22px;
+            font-weight:700;
+            color:#2b2b3d;
+            letter-spacing:.5px;
+            line-height:1.3;
+        }
+        .login-subtitle{
+            margin:0 0 10px;
+            font-size:13px;
+            color:#8a8a99;
+            line-height:1.5;
+        }
+        .version{
+            display:inline-block;
+            font-size:11px;
+            color:#fff;
+            background:var(--gradient);
+            padding:2px 10px;
+            border-radius:20px;
+            letter-spacing:.5px;
+            opacity:.92;
+            line-height:1.5;
+            white-space:nowrap;
+            transform:translateY(1px); /* 微调垂直位置，使视觉上与标题居中 */
+        }
+
+        /* ===== 问候 + 励志语 ===== */
+        .motivation-box{
+            position:relative;
+            background:linear-gradient(135deg, rgba(255,136,136,.13) 0%, rgba(37,117,252,.11) 100%);
+            border-radius:12px;
+            padding:14px 16px;
+            margin-top:16px;
+            margin-bottom:22px;
+            overflow:hidden;
+        }
+        .motivation-box::after{
+            content:"”";
+            position:absolute;
+            top:-14px;
+            right:10px;
+            font-family:Georgia,"Times New Roman",serif;
+            font-size:70px;
+            line-height:1;
+            color:rgba(255,136,136,.22);
+            pointer-events:none;
+        }
+        .greeting{
+            margin:0 0 5px;
+            font-size:14px;
+            font-weight:700;
+            color:#2b2b3d;
+            position:relative;
+            z-index:1;
+        }
+        .motivation-text{
+            margin:0;
+            font-size:12.5px;
+            line-height:1.65;
+            color:#6d6d80;
+            min-height:2.6em;
+            position:relative;
+            z-index:1;
+            transition:opacity .35s ease, transform .35s ease;
+        }
+        .motivation-text.fade{
+            opacity:0;
+            transform:translateY(-4px);
+        }
+
+        /* ===== 表单 ===== */
+        .layui-form{ margin:0; }
+        .form-item{ margin-bottom:16px; }
+        .field-label{
+            display:block;
+            margin-bottom:7px;
+            font-size:13px;
+            font-weight:500;
+            color:#5a5a6e;
+        }
+        .field-wrap{
+            position:relative;
+            display:flex;
+            align-items:center;
+            border:1.5px solid #e6e8f0;
+            border-radius:10px;
+            background:#fafbfe;
+            transition:border-color .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+        .field-wrap:focus-within{
+            border-color:var(--main-color);
+            background:#fff;
+            box-shadow:0 0 0 4px rgba(255,136,136,.12);
+        }
+        .field-icon{
+            flex:0 0 42px;
+            width:42px;
+            height:44px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#a9adc0;
+            transition:color .25s ease;
+        }
+        .field-wrap:focus-within .field-icon{ color:var(--main-color); }
+
+        .login-input{
+            flex:1;
+            width:100%;
+            height:44px;
+            min-width:0;
+            padding:0 12px 0 0;
+            border:none;
+            outline:none;
+            background:transparent;
+            font-size:14px;
+            font-family:inherit;
+            color:#2b2b3d;
+            line-height:44px;
+        }
+        .login-input::placeholder{ color:#b4b8c8; }
+        .login-input.layui-input{
+            border:none;
+            height:44px;
+            padding:0 12px 0 0;
+            background:transparent;
+            line-height:44px;
+        }
+
+        /* 密码显示切换 */
+        .eye-btn{
+            flex:0 0 42px;
+            width:42px;
+            height:44px;
+            padding:0;
+            border:none;
+            background:transparent;
+            color:#a9adc0;
+            cursor:pointer;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            transition:color .25s ease;
+        }
+        .eye-btn:hover{ color:var(--main-color); }
+
+        /* ===== 验证码 ===== */
+        .captcha-item{ margin-bottom:16px; }
+        #embed-captcha{
+            width:100%;
+            max-width:100%;
+            margin:0 auto;
+        }
+        /* 极验验证码样式融合（覆盖默认边框与圆角） */
+        .geetest_holder {
+            border-radius:10px !important;
+            border-color:#e6e8f0 !important;
+            background:#fafbfe !important;
+            transition:border-color .25s ease, box-shadow .25s ease;
+        }
+        .geetest_holder.geetest_wind {
+            border-radius:10px !important;
+        }
+        .geetest_slider {
+            border-radius:10px !important;
+        }
+        .geetest_slider_button {
+            background:var(--gradient) !important;
+            border:none !important;
+        }
+        #wait{
+            margin:0;
+            padding:10px 0;
+            font-size:13px;
+            color:#8a8a99;
+            text-align:center;
+        }
+        #notice{
+            margin:6px 0 0;
+            font-size:13px;
+            color:#ff4757;
+            text-align:center;
+        }
+        .show{ display:block; }
+        .hide{ display:none; }
+
+        /* ===== 按钮组 ===== */
+        .form-actions{
+            display:flex;
+            gap:12px;
+            margin-top:24px;
+        }
+        .btn-reset{
+            flex:0 0 96px;
+            height:46px;
+            border-radius:23px;
+            border:1.5px solid #ffd6d6;
+            background:#fff6f6;
+            color:var(--main-color);
+            font-size:15px;
+            font-weight:600;
+            font-family:inherit;
+            cursor:pointer;
+            transition:all .25s ease;
+        }
+        .btn-reset:hover{
+            background:#ffeaea;
+            border-color:var(--main-color);
+        }
+        .btn-reset:active{
+            background:#ffe0e0;
+            transform:scale(0.98);
+        }
+        .btn-submit{
+            flex:1;
+            height:46px;
+            border:none;
+            border-radius:23px;
+            background:var(--gradient);
+            color:#fff;
+            font-size:16px;
+            font-weight:700;
+            letter-spacing:1px;
+            font-family:inherit;
+            cursor:pointer;
+            box-shadow:0 8px 20px rgba(255,136,136,.4);
+            transition:all .3s ease;
+        }
+        .btn-submit:hover{
+            transform:translateY(-2px);
+            background:linear-gradient(135deg,#2575fc 0%,#ff8888 100%);
+            box-shadow:0 12px 26px rgba(37,117,252,.4);
+        }
+        .btn-submit:active{
+            transform:translateY(0) scale(0.98);
+            box-shadow:0 4px 12px rgba(255,136,136,.3);
+        }
+
+        /* ===== 页脚 ===== */
+        .login-footer{
+            margin:18px 0 0;
+            text-align:center;
+            font-size:12px;
+            color:rgba(255,255,255,.85);
+            letter-spacing:.5px;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width:480px){
+            .login-box{ padding:30px 22px 26px; border-radius:16px; }
+            .login-box::before{ left:20px; right:20px; }
+            .logo-badge{ width:54px; height:54px; font-size:19px; margin-bottom:12px; }
+            .login-title{ font-size:19px; }
+            .motivation-box{ padding:12px 14px; margin-bottom:18px; }
+            .btn-reset{ flex:0 0 84px; font-size:14px; }
+            .btn-submit{ font-size:15px; }
+        }
+        @media (max-width:360px){
+            .form-actions{ gap:8px; }
+            .btn-reset{ flex:0 0 74px; height:44px; }
+            .btn-submit{ height:44px; font-size:14px; }
+            .title-row{ gap:6px; }
+            .login-title{ font-size:18px; }
+        }
+    </style>
+</head>
+<body class="login-body">
+
+<!-- 背景光斑 -->
+<div class="bg-decor d1"></div>
+<div class="bg-decor d2"></div>
+<div class="bg-decor d3"></div>
+<div class="bg-decor d4"></div>
+
+<div class="login-wrap">
+    <div class="login-box">
+        <!-- 品牌头部 -->
+        <div class="login-header">
+            <div class="logo-badge">CH</div>
+
+            <!-- 标题 + 版本号同行 -->
+            <div class="title-row">
+                <h3 class="login-title">{:config('APP_NAME')}管理后台</h3>
+                <span class="version">{:config('APP_VERSION')}</span>
+            </div>
+
+            <p class="login-subtitle">携手并进 · 用心服务每一位客户</p>
+        </div>
+
+        <!-- 问候 + 励志语 -->
+        <div class="motivation-box">
+            <p class="greeting" id="greetingText">你好，欢迎回来！</p>
+            <p class="motivation-text" id="motivationText">今天的每一分努力，都在为明天铺路，加油！</p>
+        </div>
+
+        <!-- 登录表单 -->
+        <form class="layui-form" onsubmit="return false;">
+
+            <div class="form-item">
+                <label class="field-label" for="username">用户名</label>
+                <div class="field-wrap">
+                    <span class="field-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </span>
+                    <input type="text" id="username" name="username" maxlength="64" required
+                           lay-verify="required" class="login-input" placeholder="请输入用户名"
+                           autocomplete="username">
+                </div>
+            </div>
+
+            <div class="form-item">
+                <label class="field-label" for="password">密码</label>
+                <div class="field-wrap">
+                    <span class="field-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </span>
+                    <input type="password" id="password" name="password" required lay-verify="required"
+                           maxlength="18" class="login-input" placeholder="请输入密码"
+                           autocomplete="current-password">
+                    <button type="button" class="eye-btn" id="eyeBtn" title="显示/隐藏密码" aria-label="显示或隐藏密码">
+                        <svg id="eyeIconOpen" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <svg id="eyeIconClose" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             style="display:none;">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            {if condition="$captcha eq 1"}
+            <div class="form-item captcha-item">
+                <div id="embed-captcha"></div>
+                <p id="wait" class="show">正在加载验证码......</p>
+                <p id="notice" class="hide">请先完成验证</p>
+            </div>
+            {/if}
+
+            <div class="form-actions">
+                <button type="reset" class="btn-reset" id="resetBtn">重置</button>
+                <button type="submit" class="btn-submit" lay-submit lay-filter="sub">立即登录</button>
+            </div>
+        </form>
+    </div>
+
+    <p class="login-footer">{:config('APP_NAME')} · 内部管理系统</p>
+</div>
+
+<script type="text/javascript" src="/static/admin/plugins/layui/layui.js"></script>
+<script type="text/javascript" src="/static/admin/js/jquery.min.js"></script>
+{if condition="$captcha eq 1"}
+<script src="/static/admin/js/gt.js"></script>
+{/if}
+<script type="text/javascript">
+    /* ============ 1. 问候语 + 励志语轮播 ============ */
+    (function () {
+        // 使用东八区时间计算问候语，避免服务器时区影响
+        var now = new Date();
+        var utcHour = now.getUTCHours();
+        var hour = utcHour + 8;
+        if (hour >= 24) hour -= 24;
+
+        var greeting = '你好';
+        if (hour < 6)       { greeting = '夜深了'; }
+        else if (hour < 9)  { greeting = '早上好'; }
+        else if (hour < 12) { greeting = '上午好'; }
+        else if (hour < 14) { greeting = '中午好'; }
+        else if (hour < 18) { greeting = '下午好'; }
+        else                { greeting = '晚上好'; }
+
+        var greetEl = document.getElementById('greetingText');
+        if (greetEl) { greetEl.textContent = greeting + '，欢迎回来！'; }
+
+        // 励志文案
+        var msgs = [
+            '今天的每一分努力，都在为明天铺路，加油！',
+            '把简单的事做到极致，就是不简单。',
+            '客户的满意，是我们最好的口碑。',
+            '目标在前方，路在脚下——出发！',
+            '认真对待每一个细节，成功自然水到渠成。',
+            '越努力，越幸运。你的付出，终会被看见。',
+            '每一次耐心的解答，都是一次信任的积累。',
+            '平凡的岗位，也能做出不平凡的成绩。'
+        ];
+        var msgEl = document.getElementById('motivationText');
+        if (msgEl) {
+            var idx = Math.floor(Math.random() * msgs.length);
+            msgEl.textContent = msgs[idx];
+            setInterval(function () {
+                msgEl.classList.add('fade');
+                setTimeout(function () {
+                    idx = (idx + 1) % msgs.length;
+                    msgEl.textContent = msgs[idx];
+                    msgEl.classList.remove('fade');
+                }, 350);
+            }, 6000);
+        }
+    })();
+
+    /* ============ 2. 密码显示 / 隐藏 ============ */
+    (function () {
+        var eyeBtn = document.getElementById('eyeBtn');
+        var pwdInput = document.getElementById('password');
+        var iconOpen = document.getElementById('eyeIconOpen');
+        var iconClose = document.getElementById('eyeIconClose');
+        if (!eyeBtn || !pwdInput) return;
+
+        eyeBtn.addEventListener('click', function () {
+            var isPwd = pwdInput.getAttribute('type') === 'password';
+            pwdInput.setAttribute('type', isPwd ? 'text' : 'password');
+            iconOpen.style.display = isPwd ? 'none' : 'block';
+            iconClose.style.display = isPwd ? 'block' : 'none';
+        });
+    })();
+
+    /* ============ 3. layui 表单逻辑 ============ */
+    layui.use(['form', 'layer'], function () {
+        var $ = layui.jquery,
+            form = layui.form,
+            layer = layui.layer;
+
+        // 登录表单验证
+        form.verify({
+            username: function (value) {
+                if (value == "") {
+                    return "请输入用户名";
+                }
+            },
+            password: function (value) {
+                if (value == "") {
+                    return "请输入密码";
+                }
+            }
+        });
+
+        form.on('submit(sub)', function (data) {
+
+            {if condition="$captcha eq 1"}
+            // 未完成滑块验证则拦截
+            if (window.gtCaptcha && typeof window.gtCaptcha.getValidate === 'function') {
+                var validate = window.gtCaptcha.getValidate();
+                if (!validate) {
+                    var notice = document.getElementById('notice');
+                    if (notice) {
+                        notice.className = 'show';
+                        setTimeout(function () { notice.className = 'hide'; }, 2000);
+                    }
+                    return false;
+                }
+                // 传递极验二次校验参数
+                data.field.geetest_challenge = validate.geetest_challenge;
+                data.field.geetest_validate  = validate.geetest_validate;
+                data.field.geetest_seccode   = validate.geetest_seccode;
+            }
+            {/if}
+
+                var loading = layer.load(2, { shade: [0.15, '#000'] });
+
+                $.post('{:url("login")}', data.field, function (res) {
+                    layer.close(loading);
+                    if (res.code > 0) {
+                        layer.msg(res.msg, { time: 1800, icon: 1 }, function () {
+                            location.href = "/Index/index";
+                        });
+                    } else {
+                        layer.msg(res.msg, { time: 1800, icon: 2 });
+                        // 登录失败后重置验证码
+                        if (window.gtCaptcha && typeof window.gtCaptcha.reset === 'function') {
+                            window.gtCaptcha.reset();
+                        }
+                    }
+                }).fail(function () {
+                    layer.close(loading);
+                    layer.msg('网络异常，请稍后重试', { time: 1800, icon: 2 });
+                });
+
+                return false;
+            });
+
+        // 回车快捷登录
+        $('#username, #password').on('keydown', function (e) {
+            if (e.keyCode === 13) {
+                e.preventDefault();
+                $('.btn-submit').click();
+            }
+        });
+
+        // 重置时同时重置验证码
+        $('#resetBtn').on('click', function () {
+            if (window.gtCaptcha && typeof window.gtCaptcha.reset === 'function') {
+                setTimeout(function () { window.gtCaptcha.reset(); }, 0);
+            }
+        });
+    });
+
+    {if condition="$captcha eq 1"}
+    /* ============ 4. 极验验证码初始化 ============ */
+    (function () {
+        var handlerEmbed = function (captchaObj) {
+            window.gtCaptcha = captchaObj;   // 暴露给提交逻辑使用
+
+            captchaObj.appendTo("#embed-captcha");
+            captchaObj.onReady(function () {
+                $("#wait")[0].className = "hide";
+            });
+        };
+
+        $.ajax({
+            url: "/Verification/gt?t=" + (new Date()).getTime(),
+            type: "get",
+            dataType: "json",
+            success: function (data) {
+                initGeetest({
+                    gt: data.gt,
+                    challenge: data.challenge,
+                    new_captcha: data.new_captcha,
+                    product: "float",
+                    width: "100%",          // 让验证码宽度跟随容器，与输入框同宽
+                    offline: !data.success
+                }, handlerEmbed);
+            },
+            error: function () {
+                var wait = document.getElementById('wait');
+                if (wait) {
+                    wait.className = 'show';
+                    wait.textContent = '验证码加载失败，请刷新页面重试';
+                }
+            }
+        });
+    })();
+    {/if}
+</script>
+</body>
+</html>

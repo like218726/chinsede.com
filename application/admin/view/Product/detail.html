@@ -1,0 +1,733 @@
+{include file="Public/base" /}
+<style type="text/css">
+    .cover {
+        width: 193px;
+        height: 193px;
+        aspect-ratio: 1/1; /* 保持正方形 */
+        object-fit: cover; /* 图片填充容器 */
+        cursor: pointer;
+    }
+    .layui-table img {
+        max-width: 1000px;
+    }
+    .active{
+        border: 1px solid #16baaa;
+    }
+
+    .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -5px;
+    }
+    /* 修改产品白底图样式 */
+    .gallery-white {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        margin: 0 -10px;
+    }
+    .cover2 {
+        display: flex;
+        width: 30px; /* 固定宽度300px */
+        height: 50px; /* 固定高度300px */
+        cursor: pointer;
+        margin: 10px; /* 调整间距 */
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        flex: 0 0 calc(20% - 20px); /* 一行2列，考虑margin */
+        box-sizing: border-box;
+        justify-content: center;
+        align-items: center;
+    }
+    /* 视频部分样式调整 */
+    .gallery-video {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .cover3 {
+        width: calc(33% - 20px); /* 两列布局，考虑间距 */
+        margin: 10px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        height: 240px;
+    }
+    .cover3 video {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9; /* 保持视频比例 */
+        border-radius: 0 0 8px 8px;
+    }
+    .label {
+        color: #333333;
+        font-weight: bolder;
+        font-size: 14px;
+    }
+    .product-base li {
+        line-height: 40px;
+    }
+    .font-color {
+        color: #ff0000;
+    }
+    .line-through {
+        text-decoration: line-through;
+        color: #999999;
+        font-size: 14px;
+        font-weight: normal;
+    }
+    .video-title {
+        background: #f8f9fa;
+        padding: 12px 15px;
+        font-weight: bold;
+        color: #333;
+        border-bottom: 1px solid #e6e6e6;
+        width: 100%; /* 标题宽度与视频一致 */
+        box-sizing: border-box;
+        border-radius: 8px 8px 0 0;
+    }
+    .font-style {
+        font-weight: bolder;
+    }
+    .gallery2 {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -5px;
+    }
+    /* 修改产品白底图样式 */
+    .gallery-white {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        margin: 0 -10px;
+    }
+    .cover4 {
+        width: 193px; /* 固定宽度300px */
+        height: 193px; /* 固定高度300px */
+        object-fit: cover; /* 图片填充容器 */
+        cursor: pointer;
+        margin: 10px; /* 调整间距 */
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        flex: 0 0 calc(33% - 20px); /* 一行2列，考虑margin */
+        box-sizing: border-box;
+    }
+    .factory_border_style {
+        padding-bottom: 18px;
+        border-bottom: 1px dashed #d2d2d2;
+    }
+
+    #ProductSpecsDetail {
+        max-width: 100%;
+        overflow: auto;
+        line-height: 1.6;
+        font-family: inherit;
+    }
+
+    /* 图片样式 */
+    #ProductSpecsDetail img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin: 5px 0;
+        border-radius: 4px;
+        border: 1px solid #eee;
+    }
+
+    #ProductSpecsDetail img:hover {
+        opacity: 0.9;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    /* 视频样式 */
+    #ProductSpecsDetail video {
+        max-width: 100%;
+        height: auto;
+        margin: 10px 0;
+        border-radius: 4px;
+        background: #000;
+    }
+
+    /* 音频样式 */
+    #ProductSpecsDetail audio {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    /* 表格样式 */
+    #ProductSpecsDetail table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+        font-size: 14px;
+    }
+
+    #ProductSpecsDetail th,
+    #ProductSpecsDetail td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+
+    #ProductSpecsDetail th {
+        background-color: #f5f5f5;
+        font-weight: bold;
+    }
+
+    /* 链接样式 */
+    #ProductSpecsDetail a {
+        color: #1890ff;
+        text-decoration: none;
+    }
+
+    #ProductSpecsDetail a:hover {
+        text-decoration: underline;
+    }
+
+    /* 列表样式 */
+    #ProductSpecsDetail ul,
+    #ProductSpecsDetail ol {
+        margin: 10px 0;
+        padding-left: 20px;
+    }
+
+    #ProductSpecsDetail li {
+        margin: 5px 0;
+        line-height: 1.5;
+    }
+
+    /* 文本样式 */
+    #ProductSpecsDetail p {
+        margin: 10px 0;
+        line-height: 1.6;
+    }
+
+    #ProductSpecsDetail h1,
+    #ProductSpecsDetail h2,
+    #ProductSpecsDetail h3,
+    #ProductSpecsDetail h4,
+    #ProductSpecsDetail h5,
+    #ProductSpecsDetail h6 {
+        margin: 15px 0 10px 0;
+        font-weight: bold;
+        line-height: 1.3;
+    }
+
+    /* 代码样式 */
+    #ProductSpecsDetail pre {
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 4px;
+        overflow: auto;
+        margin: 10px 0;
+    }
+
+    #ProductSpecsDetail code {
+        background: #f5f5f5;
+        padding: 2px 4px;
+        border-radius: 2px;
+        font-family: monospace;
+    }
+
+    /* 引用样式 */
+    #ProductSpecsDetail blockquote {
+        border-left: 4px solid #ddd;
+        padding-left: 15px;
+        margin: 10px 0;
+        color: #666;
+        font-style: italic;
+    }
+</style>
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <div class="layui-field-box">
+            <table class="layui-table" lay-even>
+               <tbody>
+                  <tr>
+                    <td colspan="2">
+                        <ul class="product-base">
+                            <li><span class="label">产品型号: </span><span>{$detail.list.code}</span></li>
+                            <li><span class="label">所属分类: </span><span>{$detail.list.category_name}</span></li>
+                            <li><span class="label">产品名称: </span><span>{$detail.list.product_name}</span></li>
+                            <li><span class="label">状态: </span><span>{$detail.list.status}</span></li>
+                            <li><span class="label">是否爆款: </span><span>{$detail.list.is_hit}</span></li>
+                            <li><span class="label">创建时间: </span><span>{$detail.list.create_time}</span></li>
+                        </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                      <td width="10%"><span class="label">产品规格: </span></td>
+                      <td>
+                          <img src="{$detail.list.cover}" id="ProductCover" onclick="getBigIcon('{$detail.list.product_name}', '{$detail.list.cover}')" class="cover">
+                          <div class="gallery">
+                              {notempty name="detail.specs"}
+                              {volist name="detail.specs" id="vo"}
+                              <span class="cover2" data-image-url="{$vo.image_url}" data-code="{$vo.code}" data-is-custom-logo="{$vo.is_custom_logo}" data-is-arriagefree="{$vo.is_arriagefree}" data-product-size="{$vo.product_size}" data-package-size="{$vo.package_size}" data-net-weight="{$vo.net_weight}" data-gross-weight="{$vo.gross_weight}" data-memo="{$vo.memo}" data-specs-detail-image="{$vo.specs_detail_image}" data-status="{$vo.status}" data-specs-detail="{$vo.specs_detail|htmlspecialchars}" data-video-url="{$vo.video_url}">{$vo.code}</span>
+                              {/volist}
+                              {/notempty}
+                          </div>
+                          <div class="video-title">{$detail.list.product_name}</div>
+                          <video controls style="width:50%;height:193px;" id="ProductVideoCover" poster="{$detail.list.cover}">
+                              <source src="{$detail.list.video_url}" id="ProductVideo" type="video/mp4">
+                              您的浏览器不支持HTML5视频标签。
+                          </video>
+                      </td>
+                  </tr>
+                  <tr class="element-display">
+                      <td><span class="label">规格价格: </span></td>
+                      <td>
+                          <table class="layui-table" lay-even>
+                              <thead>
+                                <tr>
+                                    <th>规格编码</th>
+                                    <th>国家</th>
+                                    <th>币种</th>
+                                    <th>进货价</th>
+                                    <th>空运运费</th>
+                                    <th>海运运费</th>
+                                    <th>快递运费</th>
+                                    <th>销售最低价</th>
+                                    <th>销售价</th>
+                                    <th>销售折扣价</th>
+                                    <th>空运报价</th>
+                                    <th>海运报价</th>
+                                    <th>快递报价</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {volist name="detail.specs_cost" id="vo"}
+                                <tr>
+                                    <td>{$vo.code}[{$vo.specs_id}]</td>
+                                    <td>{$vo.country}</td>
+                                    <td>{$vo.currency}</td>
+                                    <td>{$vo.purchase_price_renminbi}￥</td>
+                                    <td>{$vo.air_freight_renminbi}{if $vo.air_freight_renminbi neq '不包含'}￥{/if}</td>
+                                    <td>{$vo.ocean_freight_renminbi}{if $vo.air_freight_renminbi neq '不包含'}￥{/if}</td>
+                                    <td>{$vo.express_renminbi}{if $vo.air_freight_renminbi neq '不包含'}￥{/if}</td>
+                                    <td>{$vo.minimum_selling_usd}</td>
+                                    <td>{$vo.selling_usd}</td>
+                                    <td>{$vo.sales_discount_price_usd}</td>
+                                    <td>{$vo.air_freight_usd}</td>
+                                    <td>{$vo.ocean_freight_usd}</td>
+                                    <td>{$vo.express_usd}</td>
+                                </tr>
+                                {/volist}
+                              </tbody>
+                          </table>
+                      </td>
+                  </tr>
+                  <tr class="element-display">
+                      <td><span class="label">规格细节图：</span></td>
+                      <td id="SpecsDetailImages">
+                          <div class="gallery2">
+                              {notempty name="detail.list.detail_images"}
+                              {volist name="detail.list.detail_images" id="vo"}
+                              <img src="{$vo}" class="cover4" alt="{$detail.list.product_name}" onclick=getBigIcon("{$detail.list.product_name}","{$vo}") />
+                              {/volist}
+                              {/notempty}
+                          </div>
+                      </td>
+                  </tr>
+                  <tr class="element-display">
+                      <td><span class="label">规格详情：</span></td>
+                      <td id="ProductSpecsDetail">{$detail.list.specs_detail}</td>
+                  </tr>
+                  <tr>
+                      <td><span class="label">定制服务：</span></td>
+                      <td>{$detail.list.customized_service}</td>
+                  </tr>
+                  <tr class="element-display">
+                      <td><span class="label">说明书：</span></td>
+                      <td>
+                          <ul>
+                              <li class="factory_border_style">
+                                  <h5 class="font-style">简体中文：</h5>
+                                  <div>
+                                      {if condition="!empty($detail.instructions.zh_cn)"}
+                                      <a href="{$detail.instructions.zh_cn}" target="_blank">查看</a>
+                                      {else /}
+                                      未上传
+                                      {/if}
+                                  </div>
+                              </li>
+                              <li class="factory_border_style">
+                                  <h5 class="font-style">英文：</h5>
+                                  <div>
+                                      {if condition="!empty($detail.instructions.eng)"}
+                                      <a href="{$detail.instructions.eng}" target="_blank">查看</a>
+                                      {else /}
+                                      未上传
+                                      {/if}
+                                  </div>
+                              </li>
+                              <li class="factory_border_style">
+                                  <h5 class="font-style">西文：</h5>
+                                  <div>
+                                      {if condition="!empty($detail.instructions.es)"}
+                                      <a href="{$detail.instructions.es}" target="_blank">查看</a>
+                                      {else /}
+                                      未上传
+                                      {/if}
+                                  </div>
+                              </li>
+                          </ul>
+                      </td>
+                  </tr>
+                  <tr>
+                      <td><span class="label">白底图：</span></td>
+                      <td>
+                          <div class="gallery2">
+                              {notempty name="detail.list.product_images"}
+                              {volist name="detail.list.product_images" id="vo"}
+                              <img src="{$vo}" class="cover4" alt="{$detail.list.product_name}" onclick=getBigIcon("{$detail.list.product_name}","{$vo}") />
+                              {/volist}
+                              {/notempty}
+                          </div>
+                      </td>
+                  </tr>
+                  <tr>
+                      <td>
+                          <span class="label">产品视频：</span>
+                      </td>
+                      <td>
+                          <ul class="gallery-video">
+                              {notempty name="detail.product_video"}
+                              {volist name="detail.product_video" id="vo"}
+                              <li class="cover3">
+                                  <div class="video-title">{$vo.title}</div>
+                                  <video controls style="width:100%;height:193px;" poster="{$vo.cover}">' +
+                                      '<source src="{$vo.video_url}" type="video/mp4">' +
+                                      '您的浏览器不支持HTML5视频标签。
+                                  </video>
+                              </li>
+                              {/volist}
+                              {/notempty}
+                          </ul>
+                      </td>
+                  </tr>
+                  <tr class="element-display">
+                      <td><span class="label">产品详情：</span></td>
+                      <td>{$detail.list.product_detail}</td>
+                  </tr>
+               </tbody>
+            </table>
+        </div>
+    </fieldset>
+</block>
+<block name="myScript">
+    <script type="text/javascript">
+        $('.cover2').click(function () {
+            // 获取图片地址
+            var image_url = $(this).data('image-url');
+            // 获取视频地址
+            var video_url = $(this).data('video-url');
+            // 获取当前编码
+            var code = $(this).data('code');
+            // 获取logo定制化
+            var is_custom_logo = $(this).data('is-custom-logo');
+            // 获取是否包含运费
+            var is_arriagefree = $(this).data('is-arriagefree');
+            // 获取净重
+            var net_weight = $(this).data('net-weight') || '暂无';
+            // 获取毛重
+            var gross_weight = $(this).data('gross-weight') || '暂无';
+            // 获取产品尺寸
+            var product_size = $(this).data('product-size') || '暂无';
+            // 获取包装尺寸
+            var package_size = $(this).data('package-size') || '暂无';
+            // 获取状态
+            var status = $(this).data('status');
+            // 备注
+            var memo = $(this).data('memo') || '暂无';
+            // 规格详情
+            var specs_detail_encoded = $(this).attr('data-specs-detail');
+            var specs_detail = decodeHtmlEntities(specs_detail_encoded) || '暂无';
+
+            // 规格细节图
+            var specs_detail_image = $(this).data('specs-detail-image') || '';
+
+            // 变更产品主图
+            $('#ProductCover').attr('src', image_url);
+            // 更新onclick事件中的src
+            $('#ProductCover').attr('onclick', `getBigIcon('{$detail.list.product_name}', '${image_url}')`);
+
+            // 变更视频主图
+            $('#ProductVideoCover').attr("poster", image_url);
+            // 变更视频
+            $('#ProductVideo').attr('src', video_url)
+
+            // 重新加载视频
+            $('video')[0].load();
+
+            //变更视频标题
+            var video_title = '<div>';
+            video_title += "<span><span class='font-color'> 规格编码： </span>" + code + "</span> ";
+            // video_title += "<span><span class='font-color'> 规格编码： </span>" + code + "</span> | ";
+            // video_title += "<span><span class='font-color'> LOGO定制： </span>" + is_custom_logo + "</span> | ";
+            // video_title += "<span><span class='font-color'> 包含运费： </span>" + is_arriagefree + "</span> | ";
+            // video_title += "<span><span class='font-color'> 产品尺寸： </span>" + product_size + "</span> | ";
+            // video_title += "<span><span class='font-color'> 包装尺寸： </span>" + package_size + "</span> | ";
+            // video_title += "<span><span class='font-color'> 净重： </span>" + net_weight + "</span> | ";
+            // video_title += "<span><span class='font-color'> 毛重： </span>" + gross_weight + "</span> | ";
+            // video_title += "<span><span class='font-color'> 状态： </span>" + status + "</span>";
+            // video_title += "<div><span class='font-color'> 备注： </span>" + memo + "</>";
+            video_title += "</div>";
+            $('.video-title').html(video_title);
+
+            // 渲染规格详情并处理各种媒体元素
+            renderSpecsDetail(specs_detail);
+
+            // 更新规格细节图区域
+            updateSpecsDetailImages(specs_detail_image, '{$detail.list.product_name}');
+
+            // 移除所有cover2的active类
+            $('.cover2').removeClass('active');
+            // 给当前点击的元素添加active类
+            $(this).addClass('active');
+        })
+
+
+        /**
+         * @action 查看原图
+         * @param string name 名称
+         * @param string src 地址
+         */
+        function getBigIcon(name, src) {
+            var form = layui.form;
+            var layer = layui.layer;
+            layer.photos({
+                photos: {
+                    "title": name,
+                    "start": 0,
+                    "data": [
+                        {
+                            "alt": name,
+                            "pid": 1,
+                            "src": src,
+                        }
+                    ],
+                    anim: 5,
+                }
+            });
+        }
+
+        /**
+         * 解码 HTML 实体
+         */
+        function decodeHtmlEntities(html) {
+            if (!html) return '';
+
+            var textarea = document.createElement('textarea');
+            textarea.innerHTML = html;
+            return textarea.value;
+        }
+
+        /**
+         * 渲染规格详情并处理各种媒体元素
+         */
+        function renderSpecsDetail(content) {
+            var $container = $("#ProductSpecsDetail");
+
+            if (!content || content === '暂无') {
+                $container.html('<div style="color:#999;text-align:center;padding:20px;">暂无规格详情</div>');
+                return;
+            }
+
+            // 渲染HTML内容
+            $container.html(content);
+
+            // 处理图片
+            $container.find('img').each(function () {
+                var $img = $(this);
+                var src = $img.attr('src');
+                var alt = $img.attr('alt') || '规格详情图片';
+
+                $img.css({
+                    'cursor': 'pointer',
+                    'max-width': '100%',
+                    'height': 'auto',
+                    'margin': '5px 0',
+                    'border-radius': '4px',
+                    'border': '1px solid #eee'
+                });
+
+                $img.off('click').on('click', function () {
+                    getBigIcon(alt, src);
+                });
+            });
+
+            // 处理视频
+            $container.find('video').each(function () {
+                var $video = $(this);
+
+                $video.css({
+                    'max-width': '100%',
+                    'height': 'auto',
+                    'margin': '10px 0',
+                    'border-radius': '4px',
+                    'background': '#000'
+                });
+
+                // 确保视频控件可用
+                $video.attr('controls', 'true');
+            });
+
+            // 处理音频
+            $container.find('audio').each(function () {
+                var $audio = $(this);
+
+                $audio.css({
+                    'width': '100%',
+                    'margin': '10px 0'
+                });
+
+                $audio.attr('controls', 'true');
+            });
+
+            // 处理表格
+            $container.find('table').each(function () {
+                var $table = $(this);
+
+                $table.css({
+                    'width': '100%',
+                    'border-collapse': 'collapse',
+                    'margin': '10px 0',
+                    'font-size': '14px'
+                });
+
+                $table.find('th, td').css({
+                    'border': '1px solid #ddd',
+                    'padding': '8px',
+                    'text-align': 'left'
+                });
+
+                $table.find('th').css({
+                    'background-color': '#f5f5f5',
+                    'font-weight': 'bold'
+                });
+            });
+
+            // 处理链接
+            $container.find('a').each(function () {
+                var $link = $(this);
+
+                $link.css({
+                    'color': '#1890ff',
+                    'text-decoration': 'none'
+                });
+
+                $link.hover(function () {
+                    $(this).css('text-decoration', 'underline');
+                }, function () {
+                    $(this).css('text-decoration', 'none');
+                });
+
+                // 确保外部链接在新窗口打开
+                var href = $link.attr('href');
+                if (href && href.startsWith('http') && !href.includes(window.location.hostname)) {
+                    $link.attr('target', '_blank');
+                }
+            });
+
+            // 处理列表
+            $container.find('ul, ol').css({
+                'margin': '10px 0',
+                'padding-left': '20px'
+            });
+
+            $container.find('li').css({
+                'margin': '5px 0',
+                'line-height': '1.5'
+            });
+
+            // 处理段落和标题
+            $container.find('p').css({
+                'margin': '10px 0',
+                'line-height': '1.6'
+            });
+
+            $container.find('h1, h2, h3, h4, h5, h6').css({
+                'margin': '15px 0 10px 0',
+                'font-weight': 'bold',
+                'line-height': '1.3'
+            });
+
+            // 处理代码块
+            $container.find('pre').css({
+                'background': '#f5f5f5',
+                'padding': '10px',
+                'border-radius': '4px',
+                'overflow': 'auto',
+                'margin': '10px 0'
+            });
+
+            $container.find('code').css({
+                'background': '#f5f5f5',
+                'padding': '2px 4px',
+                'border-radius': '2px',
+                'font-family': 'monospace'
+            });
+
+            // 处理块引用
+            $container.find('blockquote').css({
+                'border-left': '4px solid #ddd',
+                'padding-left': '15px',
+                'margin': '10px 0',
+                'color': '#666',
+                'font-style': 'italic'
+            });
+        }
+
+        /**
+         * 更新规格细节图区域
+         * @param {string} imageStr 以逗号分隔的图片URL字符串
+         * @param {string} productName 产品名称
+         */
+        function updateSpecsDetailImages(imageStr, productName) {
+            var $container = $("#SpecsDetailImages");
+
+            if (!imageStr) {
+                $container.html('<div style="color:#999;text-align:center;padding:20px;">暂无规格细节图</div>');
+                return;
+            }
+
+            // 分割图片字符串为数组
+            var imageArray = imageStr.split(',');
+
+            // 清空容器
+            $container.empty();
+
+            // 创建新的图片容器
+            var $gallery = $('<div class="gallery2"></div>');
+
+            // 遍历图片数组并创建图片元素
+            imageArray.forEach(function(imgSrc) {
+                if (imgSrc.trim()) {
+                    var $img = $('<img>')
+                        .attr('src', imgSrc.trim())
+                        .attr('alt', productName)
+                        .addClass('cover4')
+                        .on('click', function() {
+                            getBigIcon(productName, imgSrc.trim());
+                        });
+                    $gallery.append($img);
+                }
+            });
+
+            // 如果没有任何图片，显示提示
+            if ($gallery.children().length === 0) {
+                $container.html('<div style="color:#999;text-align:center;padding:20px;">暂无规格细节图</div>');
+            } else {
+                $container.append($gallery);
+            }
+        }
+    </script>
+</block>

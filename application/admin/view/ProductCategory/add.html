@@ -1,0 +1,91 @@
+{include file="Public/base" /}
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <div class="layui-field-box">
+            <form class="layui-form" action="">
+                {if condition="isset($detail['category_id'])"}
+                    <input type="hidden" name="category_id" value="{$detail['category_id']}">
+                {/if}
+                <div class="layui-form-item">
+                    <label class="layui-form-label"> 编码</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="code" maxlength="20" value="{$detail['code']?$detail['code']:$code}" placeholder="请输入编码" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 分类名称</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="category_name" maxlength="100" required value="{$detail['category_name']?$detail['category_name']:''}" lay-verify="required" placeholder="请输入分类名称" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item layui-form-text">
+                    <label class="layui-form-label">排序</label>
+                    <div class="layui-input-block">
+                        <input type="number" min="0" step="1" lay-affix="number" name="sort" maxlength="11" value="{$detail['sort']?$detail['sort']:''}" placeholder="请输入正整数，越大排名越靠后" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="admin-form">立即提交</button>
+                        <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </fieldset>
+</block>
+<block name="myScript">
+    {if condition="isset($detail['category_id'])"}
+        <script>
+            layui.use('form', function(){
+                var form = layui.form;
+                form.on('submit(admin-form)', function(data){
+                    $.ajax({
+                        type: "POST",
+                        url: '{:url("edit")}',
+                        data: data.field,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#ff5722'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+        {else /}
+        <script>
+            layui.use('form', function(){
+                var form = layui.form;
+                form.on('submit(admin-form)', function(data){
+                    $.ajax({
+                        type: "POST",
+                        url: '{:url("add")}',
+                        data: data.field,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#ff5722'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+    {/if}
+</block>

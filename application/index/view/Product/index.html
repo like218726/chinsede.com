@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="{$site_key}">
+    <meta name="author" content="Shenzhen Youjin Youshui Culture Co., Ltd.">
+    <meta name="description" content="{$site_desc}">
+    <title>{$site_title}</title>
+    <link rel="stylesheet" href="/static/index/plugins/layui/css/layui.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="{$site_icon}" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --main-color: #ff8888;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f8f8f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* header */
+        header {
+            background: linear-gradient(135deg, var(--main-color) 0%, #2575fc 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            background: white;
+            color: var(--main-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+            width: calc(100% - 40px);
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        nav ul li:last-child a::after {
+            display: none;
+        }
+
+        /* Mobile menu styles */
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .element-show {
+            visibility:hidden;
+        }
+
+        .element-display {
+            display: none;
+        }
+
+        /* Page Title */
+        .page-title {
+            background: linear-gradient(135deg, var(--main-color) 0%, #2575fc 100%);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .page-title p {
+            font-size: 18px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--main-color);
+        }
+
+        .search-box button {
+            background: var(--main-color);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #2575fc;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* Categories - 改为一级分类，样式微调 */
+        .categories {
+            flex: 0 0 250px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+
+        .categories h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            margin-bottom: 10px;
+        }
+
+        .category-item > a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .category-item > a:hover,
+        .category-item.active > a {
+            background: rgba(255, 136, 136, 0.1);
+            color: var(--main-color);
+        }
+
+        /* 移除子分类相关样式，但保留无妨 */
+        .subcategory-list {
+            list-style: none;
+            padding-left: 20px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .category-item.active .subcategory-list {
+            display: block;
+        }
+
+        .subcategory-item {
+            margin-bottom: 5px;
+        }
+
+        .subcategory-item a {
+            display: block;
+            padding: 8px 15px;
+            color: #666;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .subcategory-item a:hover,
+        .subcategory-item.active a {
+            color: var(--main-color);
+            background: rgba(255, 136, 136, 0.05);
+        }
+
+        /* Products Section */
+        .products-section {
+            flex: 1;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .products-count {
+            color: #666;
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sort-options select {
+            padding: 8px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            background: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* Product card style */
+        .product-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            background: #fff;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Product link */
+        .product-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Video Container */
+        .product-video-container {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            background: #000;
+        }
+
+        .product-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Video control bar */
+        .video-control-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.65);
+            display: flex;
+            padding: 10px;
+            justify-content: space-between;
+            transition: opacity 0.3s ease;
+            opacity: 0.8;
+            z-index: 10;
+        }
+
+        .product-video-container:hover .video-control-bar {
+            opacity: 1;
+        }
+
+        .video-control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .video-control-btn:hover {
+            background: var(--main-color);
+            transform: scale(1.1);
+        }
+
+        /* PRODUCT INFORMATION */
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+            text-align: center;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--main-color);
+            text-align: center;
+        }
+
+        /* Play button overlay */
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .play-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            border: none;
+            color: var(--main-color);
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .pagination a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .pagination a:hover,
+        .pagination a.active {
+            background: var(--main-color);
+            color: white;
+        }
+
+        .pagination a.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* footer */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to right, var(--main-color), #2575fc);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--main-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2c2c54;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--main-color), #2575fc);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2c2c54;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .categories {
+                flex: 1;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px;
+            }
+
+            .menu-toggle {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 1001;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 50%;
+                width: 50px;
+                height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+            }
+
+            .menu-toggle:hover {
+                background: rgba(255, 255, 255, 0.4);
+                transform: scale(1.1);
+            }
+
+            .menu-toggle.active {
+                background: rgba(255, 255, 255, 0.3);
+                transform: rotate(90deg);
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 80%;
+                height: 100%;
+                z-index: 1002;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                padding-top: 70px;
+                max-height: none;
+                overflow-y: auto;
+                margin-top: 0;
+                background: rgba(255, 119, 136, 0.95);
+                backdrop-filter: blur(10px);
+                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+
+            nav.active {
+                max-height: 500px;
+                padding-top: 80px;
+                transform: translateX(0);
+                margin-top: 0;
+            }
+
+            .menu-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+            }
+
+            .menu-overlay.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding-left: 20px;
+                text-align: left;
+            }
+
+            nav ul li {
+                margin: 8px 0;
+                width: 100%;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 18px 25px;
+                width: 100%;
+                border-left: 4px solid transparent;
+                transition: all 0.3s ease;
+                font-size: 18px;
+                margin: 5px 0;
+                border-radius: 0;
+            }
+
+            nav ul li a:hover {
+                border-left: 4px solid #fff;
+                background: rgba(255, 255, 255, 0.15);
+                padding-left: 35px;
+            }
+
+            nav ul li a:hover,
+            nav ul li a.active {
+                background: rgba(255, 255, 255, 0.3);
+                transform: translateX(5px);
+            }
+
+            .menu-toggle {
+                position: fixed;
+                top: 15px;
+                right: 15px;
+                z-index: 1002;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 50%;
+                width: 45px;
+                height: 45px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title h1 {
+                font-size: 28px;
+            }
+
+            .page-title p {
+                font-size: 16px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input {
+                border-radius: 30px 30px 0 0;
+            }
+
+            .search-box button {
+                border-radius: 0 0 30px 30px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- header -->
+<header>
+    <div class="container header-container">
+        <div class="logo">
+            <div class="logo-icon element-display">CH</div>
+            Chinsede
+        </div>
+        <nav id="navMenu">
+            <ul>
+                <li><a href="{:url('index/index')}">Home</a></li>
+                <li><a href="{:url('index/index')}#about">About Us</a></li>
+                <li><a href="{:url('index/index')}#advantages">Our Advantages</a></li>
+                <li><a href="{:url('index/index')}#products" class="active">Our Products</a></li>
+                <li><a href="{:url('index/index')}#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- Page Title -->
+<section class="page-title">
+    <div class="container">
+        <h1>Our Products</h1>
+        <p>Discover our premium range of beauty and skincare devices designed to enhance your natural beauty</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<div class="container">
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for products...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Categories - 已改为一级分类，移除子分类 -->
+        <aside class="categories">
+            <h3>Categories</h3>
+            <ul class="category-list">
+                <!-- 新增 All 分类，默认激活 -->
+                <li class="category-item active">
+                    <a href="javascript:;" data-parent="All">All</a>
+                </li>
+                {volist name="product_category" id="vo"}
+                <li class="category-item {$vo.active}">
+                    <a href="javascript:;" data-parent="{$vo.category_name}">{$vo.category_name}</a>
+                </li>
+                {/volist}
+            </ul>
+        </aside>
+
+        <!-- Products Section -->
+        <section class="products-section">
+            <div class="products-header">
+                <div class="products-count">Showing 1-9 of {$product_total} products</div>
+                <div class="sort-options element-show">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect">
+                        <option value="default">Default</option>
+                        <option value="name">Name</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="newest">Newest</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Product cards will be dynamically loaded here -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Pagination links will be dynamically generated here -->
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <div class="logo" style="color: white; margin-bottom: 20px;">
+                    <div class="logo-icon">Ch</div>
+                    Chinsede
+                </div>
+                <p>Your journey to natural, radiant skin starts here. Discover the Pure Beauty difference today.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/14GYkWsPKzF/?mibextid=wwXIfr" class="social-icon" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" class="social-icon" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com" class="social-icon" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.whatsapp.com" class="social-icon" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="{:url('index/index')}">Home</a></li>
+                    <li><a href="{:url('index/index')}#about">About Us</a></li>
+                    <li><a href="{:url('index/index')}#advantages">Our Advantages</a></li>
+                    <li><a href="{:url('index/index')}#products">Our Products</a></li>
+                    <li><a href="{:url('index/index')}#contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Our Products</h3>
+                <ul class="footer-links">
+                    {volist name="product_category" id="vo"}
+                    <li><a href='{:url("product/index")}'>{$vo.category_name}</a></li>
+                    {/volist}
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> {$site_phone}</li>
+                    <li><i class="fas fa-envelope"></i> {$site_email}</li>
+                    <li><i class="fab fa-whatsapp"></i> {$site_whatsapp}</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>{$site_copyright}</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/static/index/plugins/layui/layui.js"></script>
+<script src="/static/index/js/3.1.1/jquery.min.js"></script>
+
+<script>
+    // 产品数据数组
+    let products = [];
+
+    // 分页变量
+    let currentPage = 1;
+    const productsPerPage = 9;
+    let filteredProducts = [...products];
+
+    // 初始化页面
+    document.addEventListener('DOMContentLoaded', function() {
+        displayProducts();
+        setupPagination();
+        setupEventListeners();
+        loadProducts();
+    });
+
+    // 从服务器加载产品
+    function loadProducts() {
+        $.post('{:url("getProducts")}', {}, function(data){
+            if(data && data.data) {
+                products = data.data;
+                filteredProducts = [...products];
+                displayProducts();
+                setupPagination();
+                setupEventListeners(); // 重新绑定事件（尤其是分类点击）
+                // 确保 All 分类处于激活状态，移除其他分类的 active
+                document.querySelectorAll('.category-item').forEach(item => item.classList.remove('active'));
+                const allItem = document.querySelector('.category-item:first-child');
+                if (allItem) allItem.classList.add('active');
+            } else {
+                console.error('No product data received');
+                products = [];
+                filteredProducts = [];
+                displayProducts();
+            }
+        }, 'json').fail(function() {
+            console.error('Failed to load products');
+            products = [];
+            filteredProducts = [];
+            displayProducts();
+        });
+    }
+
+    // 显示产品（基于当前页和过滤条件）
+    function displayProducts() {
+        const productsGrid = document.getElementById('productsGrid');
+        productsGrid.innerHTML = '';
+
+        const startIndex = (currentPage - 1) * productsPerPage;
+        const endIndex = startIndex + productsPerPage;
+        const productsToShow = filteredProducts.slice(startIndex, endIndex);
+        const productsCount = `${startIndex + 1}-${Math.min(endIndex, filteredProducts.length)} of ${filteredProducts.length} products`;
+        document.querySelector('.products-count').textContent = `Showing ${startIndex + 1}-${Math.min(endIndex, filteredProducts.length)} of ${filteredProducts.length} products`;
+
+        if (productsToShow.length === 0) {
+            productsGrid.innerHTML = '<p class="no-products">No products found matching your criteria.</p>';
+            return;
+        }
+
+        productsToShow.forEach(product => {
+            // 解析detailUrl中的product_id，或者直接使用产品ID
+            let detailUrl = '';
+
+            // 方法1: 如果detailUrl包含product_id参数
+            if (product.detailUrl && product.detailUrl.includes('product_id')) {
+                // 从字符串中提取product_id
+                const match = product.detailUrl.match(/product_id[^>]*=>\s*(\d+)/);
+                if (match && match[1]) {
+                    detailUrl = '/product/detail/product_id/' + match[1];
+                }
+            }
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card';
+            productCard.innerHTML = `
+                    <div class="product-video-container">
+                        <video class="product-video" playsinline webkit-playsinline x5-playsinline loop muted poster="${product.poster}">
+                            <source src="${product.video}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="play-overlay">
+                            <button class="play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="video-control-bar">
+                            <button class="video-control-btn play-pause-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="video-control-btn mute-btn">
+                                <i class="fas fa-volume-mute"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <a href='${detailUrl}' class="product-link">
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="product-price element-display">${product.price}</div>
+                    </div>
+                    </a>
+                `;
+            productsGrid.appendChild(productCard);
+        });
+
+        // 初始化视频控件
+        initializeVideoControls();
+    }
+
+    // 设置分页
+    function setupPagination() {
+        const pagination = document.getElementById('pagination');
+        pagination.innerHTML = '';
+
+        const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+
+        // 上一页
+        const prevButton = document.createElement('a');
+        prevButton.href = '#';
+        prevButton.innerHTML = '<i class="fas fa-chevron-left"></i>';
+        if (currentPage === 1) {
+            prevButton.classList.add('disabled');
+        }
+        prevButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (currentPage > 1) {
+                currentPage--;
+                displayProducts();
+                setupPagination();
+            }
+        });
+        pagination.appendChild(prevButton);
+
+        // 页码
+        for (let i = 1; i <= totalPages; i++) {
+            const pageLink = document.createElement('a');
+            pageLink.href = '#';
+            pageLink.textContent = i;
+            if (i === currentPage) {
+                pageLink.classList.add('active');
+            }
+            pageLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                currentPage = i;
+                displayProducts();
+                setupPagination();
+            });
+            pagination.appendChild(pageLink);
+        }
+
+        // 下一页
+        const nextButton = document.createElement('a');
+        nextButton.href = '#';
+        nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+        if (currentPage === totalPages || totalPages === 0) {
+            nextButton.classList.add('disabled');
+        }
+        nextButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (currentPage < totalPages) {
+                currentPage++;
+                displayProducts();
+                setupPagination();
+            }
+        });
+        pagination.appendChild(nextButton);
+    }
+
+    // 设置所有事件监听
+    function setupEventListeners() {
+        // 搜索功能
+        document.getElementById('searchBtn').addEventListener('click', performSearch);
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        // 排序功能
+        document.getElementById('sortSelect').addEventListener('change', function() {
+            sortProducts(this.value);
+            currentPage = 1;
+            displayProducts();
+            setupPagination();
+        });
+
+        // 分类点击（事件委托，无需重复绑定）
+        const categoryList = document.querySelector('.category-list');
+        if (categoryList) {
+            // 避免重复添加监听器（先移除旧的再添加，或直接添加但不会重复）
+            categoryList.removeEventListener('click', categoryClickHandler);
+            categoryList.addEventListener('click', categoryClickHandler);
+        }
+
+        // 移动端菜单（原代码保持不变）
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        // 使用 replaceWith 清理旧监听（原代码逻辑保留）
+        menuToggle.replaceWith(menuToggle.cloneNode(true));
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            this.classList.toggle('active');
+        });
+        menuOverlay.replaceWith(menuOverlay.cloneNode(true));
+        document.getElementById('menuOverlay').addEventListener('click', function() {
+            navMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            document.getElementById('menuToggle').classList.remove('active');
+        });
+    }
+
+    // 分类点击处理函数
+    function categoryClickHandler(e) {
+        const target = e.target.closest('.category-item > a');
+        if (!target) return;
+        e.preventDefault();
+        const parent = target.closest('.category-item');
+        document.querySelectorAll('.category-item').forEach(cat => cat.classList.remove('active'));
+        parent.classList.add('active');
+        const categoryName = target.textContent.trim();
+        filterProductsByCategory(categoryName);
+    }
+
+    // 搜索执行
+    function performSearch() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+        if (searchTerm === '') {
+            filteredProducts = [...products];
+        } else {
+            filteredProducts = products.filter(product =>
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.description.toLowerCase().includes(searchTerm) ||
+                (product.category && product.category.toLowerCase().includes(searchTerm))
+            );
+        }
+
+        currentPage = 1;
+        displayProducts();
+        setupPagination();
+    }
+
+    // 排序
+    function sortProducts(sortValue) {
+        switch(sortValue) {
+            case 'name':
+                filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                break;
+            case 'price-low':
+                filteredProducts.sort((a, b) => {
+                    const priceA = parseFloat(a.price.replace('$', ''));
+                    const priceB = parseFloat(b.price.replace('$', ''));
+                    return priceA - priceB;
+                });
+                break;
+            case 'price-high':
+                filteredProducts.sort((a, b) => {
+                    const priceA = parseFloat(a.price.replace('$', ''));
+                    const priceB = parseFloat(b.price.replace('$', ''));
+                    return priceB - priceA;
+                });
+                break;
+            case 'newest':
+                // 假设ID大的较新
+                filteredProducts.sort((a, b) => b.id - a.id);
+                break;
+            default:
+                // 默认按ID排序
+                filteredProducts.sort((a, b) => a.id - b.id);
+        }
+    }
+
+    // 按一级分类过滤 (使用parent_category字段匹配)
+    function filterProductsByCategory(category) {
+        console.log('过滤一级分类:', category);
+        if (!category || category === 'All' || category === '全部') {
+            filteredProducts = [...products];
+        } else {
+            // 按 category_name 字段过滤（请根据后端实际字段名调整）
+            filteredProducts = products.filter(product => {
+                const productCat = product.category_name ? product.category_name.trim().toLowerCase() : '';
+                return productCat === category.trim().toLowerCase();
+            });
+        }
+        console.log('过滤后产品数量:', filteredProducts.length);
+        currentPage = 1;
+        displayProducts();
+        setupPagination();
+    }
+
+    // 移除子分类过滤函数 (已无用，但保留注释)
+    // function filterProductsBySubcategory(subcategory) { ... } 已删除
+
+    // 初始化视频控件
+    function initializeVideoControls() {
+        document.querySelectorAll('.product-card').forEach(card => {
+            const video = card.querySelector('.product-video');
+            const playBtn = card.querySelector('.play-btn');
+            const playOverlay = card.querySelector('.play-overlay');
+            const playPauseBtn = card.querySelector('.play-pause-btn');
+            const muteBtn = card.querySelector('.mute-btn');
+
+            if (!video || !playBtn || !playOverlay || !playPauseBtn || !muteBtn) return;
+
+            // 点击大播放按钮
+            playBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                video.play();
+                playOverlay.classList.add('hidden');
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            });
+
+            // 播放/暂停按钮
+            playPauseBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (video.paused) {
+                    video.play();
+                    playOverlay.classList.add('hidden');
+                    this.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    video.pause();
+                    this.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            });
+
+            // 静音按钮
+            muteBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (video.muted) {
+                    video.muted = false;
+                    this.innerHTML = '<i class="fas fa-volume-up"></i>';
+                } else {
+                    video.muted = true;
+                    this.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                }
+            });
+
+            // 视频结束时重置播放按钮
+            video.addEventListener('ended', function() {
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            });
+        });
+    }
+</script>
+</body>
+</html>

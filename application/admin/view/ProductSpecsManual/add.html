@@ -1,0 +1,252 @@
+{include file="Public/base" /}
+<style type="text/css">
+    .upload-section {
+        margin-bottom: 25px;
+        padding: 15px;
+        border-left: 4px solid #1E9FFF;
+        background-color: #f8f8f8;
+        border-radius: 4px;
+    }
+    .upload-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .upload-header .lang-label {
+        font-weight: bold;
+        font-size: 16px;
+        margin-right: 10px;
+    }
+    .upload-header .required {
+        color: #ff5722;
+    }
+    .upload-controls {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    .upload-status {
+        flex: 1;
+    }
+    .file-link {
+        display: block;
+        margin-top: 8px;
+        color: #1E9FFF;
+    }
+    .upload-tips {
+        color: #666;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+    .form-disabled {
+        opacity: 0.7;
+    }
+</style>
+<block name="main">
+    <fieldset class="layui-elem-field">
+        <div class="layui-field-box">
+            <form class="layui-form" action="">
+                {if condition="isset($detail['manual_id'])"}
+                    <input type="hidden" name="manual_id" value="{$detail['manual_id']}">
+                {/if}
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 标题</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="title" maxlength="150" required value="{$detail['title']?$detail['title']:''}" lay-verify="required" placeholder="请输入标题" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 简介</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="profile" maxlength="150" required value="{$detail['profile']?$detail['profile']:''}" lay-verify="required" placeholder="请输入简介" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label"><span style="color:red">*</span> 所属规格</label>
+                    <div class="layui-input-block" style="line-height: 36px;">
+                        <select id="specs_id" name="specs_id" lay-search="{caseSensitive:true, fuzzy: true}">
+                            <option value="">请选择</option>
+                            {volist name="specs_id" id="vo" key="key"}
+                            <option value="{$vo.specs_id}" {if condition="isset($detail) && $detail['specs_id'] == $vo.specs_id"}selected{/if}>{$vo.code}-{$vo.specs_name}</option>
+                            {/volist}
+                        </select>
+                    </div>
+                </div>
+                <!-- 英文说明书上传 -->
+                <div class="upload-section">
+                    <div class="upload-header">
+                        <span class="lang-label"><span class="required">*</span> 英文说明书:</span>
+                    </div>
+                    <div class="upload-controls">
+                        <div>
+                            <button type="button" class="layui-btn" id="file-en">
+                                <i class="layui-icon layui-icon-upload"></i> 上传文件
+                            </button>
+                        </div>
+                        <div class="upload-status">
+                            <div class="layui-upload-list">
+                                <input type="hidden" id="cover-en" name="file_url" value="{$detail['file_url'] ? $detail['file_url'] : ''}">
+                                {if condition="!empty($detail['file_url'])"}
+                                <a target="_blank" id="show-en" href="{$detail['file_url']}">查看已上传文件</a>
+                                {else /}
+                                <a target="_blank" id="show-en" href="javascript:;" style="display:none;">查看文件</a>
+                                {/if}
+                                <div id="upload-text-en"></div>
+                            </div>
+                            <div class="layui-progress layui-progress-big" lay-showPercent="yes" lay-filter="progress-en" style="margin-top:10px;display:none;">
+                                <div class="layui-progress-bar" lay-percent="0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="upload-tips">
+                        英文说明书格式为pdf，文件大小不超过100MB。
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="admin-form">立即提交</button>
+                        <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </fieldset>
+</block>
+<block name="myScript">
+    <script>
+        layui.use(['upload', 'form', 'element'], function(){
+            var upload = layui.upload;
+            var form = layui.form;
+            var element = layui.element;
+            var $ = layui.$;
+            var layer = layui.layer;
+
+            // 统一上传配置
+            var uploadConfig = {
+                url: '{:url("upload/file")}',
+                exts: 'pdf',
+                accept: 'file',
+                size: 10240*50, // 10MB
+                before: function(obj, config){
+                    var progressBar = $('#progress-' + config.lang);
+                    var uploadText = $('#upload-text-' + config.lang);
+
+                    // 重置状态
+                    progressBar.show();
+                    element.progress('progress-' + config.lang, '0%');
+                    uploadText.html('');
+
+                    // 显示上传中提示
+                    config.msgIndex = layer.msg(config.language + '说明书上传中', {icon: 16, time: 0});
+                },
+                done: function(res, config){
+                    // 关闭上传中提示
+                    layer.close(config.msgIndex);
+
+                    if(res.type == 0){
+                        layer.msg(config.language + '说明书上传失败: ' + (res.msg || '未知错误'), {icon: 2});
+                        element.progress('progress-' + config.lang, '0%');
+                        $('#upload-text-' + config.lang).html('<span style="color: #FF5722;">上传失败</span>');
+                        return;
+                    }
+
+                    // 上传成功
+                    $("#show-" + config.lang).attr("href", res.file_path).show().text('查看已上传文件');
+                    $("#cover-" + config.lang).val(res.file_path);
+                    element.progress('progress-' + config.lang, '100%');
+
+                    layer.msg(config.language + '说明书上传成功', {icon: 1, time: 1500});
+
+                    // 2秒后隐藏进度条
+                    setTimeout(function(){
+                        $('#progress-' + config.lang).hide();
+                    }, 2000);
+                },
+                error: function(index, upload, config){
+                    layer.close(config.msgIndex);
+                    layer.msg(config.language + '说明书上传出错', {icon: 2});
+
+                    var uploadText = $('#upload-text-' + config.lang);
+                    uploadText.html('<span style="color: #FF5722;">上传失败</span> <a class="layui-btn layui-btn-xs demo-reload">重试</a>');
+                    uploadText.find('.demo-reload').on('click', function(){
+                        upload.upload();
+                    });
+                },
+                progress: function(n, elem, config){
+                    element.progress('progress-' + config.lang, n + '%');
+                }
+            };
+
+            // 英文说明书上传
+            upload.render($.extend({}, uploadConfig, {
+                elem: '#file-en',
+                before: function(obj){
+                    uploadConfig.before.call(this, obj, {lang: 'en', language: '英文'});
+                },
+                done: function(res){
+                    uploadConfig.done.call(this, res, {lang: 'en', language: '英文'});
+                },
+                error: function(index, upload){
+                    uploadConfig.error.call(this, index, upload, {lang: 'en', language: '英文'});
+                },
+                progress: function(n, elem){
+                    uploadConfig.progress.call(this, n, elem, {lang: 'en'});
+                }
+            }));
+
+        });
+    </script>
+    {if condition="isset($detail['manual_id'])"}
+        <script>
+            layui.use('form', function(){
+                var form = layui.form;
+                form.on('submit(admin-form)', function(data){
+                    $.ajax({
+                        type: "POST",
+                        url: '{:url("edit")}',
+                        data: data.field,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#ff5722'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+        {else /}
+        <script>
+            layui.use('form', function(){
+                var form = layui.form;
+                form.on('submit(admin-form)', function(data){
+                    $.ajax({
+                        type: "POST",
+                        url: '{:url("add")}',
+                        data: data.field,
+                        success: function(msg){
+                            if( msg.code == 1 ){
+                                parent.location.reload();
+                            }else{
+                                parent.layer.msg(msg.msg, {
+                                    icon: 5,
+                                    shade: [0.6, '#ff5722'],
+                                    time:1500
+                                });
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            });
+        </script>
+    {/if}
+</block>
